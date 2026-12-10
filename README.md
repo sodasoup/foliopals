@@ -2,7 +2,7 @@
 
 **Review a portfolio. Get yours reviewed. Become pals!**
 
-### ▶ Try it live: **[foliopals.pages.dev](https://foliopals.pages.dev)** · jump straight into the app: **[foliopals.pages.dev/app](https://foliopals.pages.dev/app.html)**
+### ▶ Try it live: **[foliopals.shelby-kho.workers.dev](https://foliopals.shelby-kho.workers.dev)** · jump straight into the app: **[foliopals.shelby-kho.workers.dev/app](https://foliopals.shelby-kho.workers.dev/app.html)**
 
 ![foliopals in 20 seconds: pick a portfolio, review it, yours opens, a review comes back, stamp it](./demo.gif)
 
@@ -77,7 +77,7 @@ create policy "anyone can join waitlist" on public.waitlist for insert to anon, 
 create policy "anyone can send a note" on public.notes for insert to anon, authenticated with check (true);
 ```
 
-Then go to Authentication → URL Configuration and add your site URL (for example `https://foliopals.pages.dev`) to Site URL and Redirect URLs, so magic links come back to the site.
+Then go to Authentication → URL Configuration and add your site URL (for example `https://foliopals.shelby-kho.workers.dev`) to Site URL and Redirect URLs, so magic links come back to the site.
 
 ## Run locally
 
