@@ -37,7 +37,7 @@ Job hunting as a junior designer usually means sending portfolios into silence a
   - lazy reviews sink your own card down the board
 - **Phone or desktop.** Reviewers open your live site beside the questions, at desktop or phone size. Owners pick which one reviewers see first.
 - **Boards for any group.** Events and portfolio nights, schools and bootcamps, communities, hackathons and workshops can start their own board, open or invite-only, with their colours, mods, a shared timer, a live schedule and "follow the mod".
-- **Free.** Always free for people who review. Running costs are public, and donations only pay for servers.
+- **Free.** Always free for people who review. Running costs are public, and donations (via Stripe) only pay for servers.
 
 ## What's real in this build
 
@@ -52,6 +52,7 @@ Wired to a real backend (Supabase):
 
 - Plain HTML, CSS and vanilla JavaScript. No build step.
 - [Supabase](https://supabase.com) for Auth and Postgres, with row-level security.
+- Stripe Payment Links for optional donations.
 - Hosted on Cloudflare Pages.
 - Fonts: Benne and Familjen Grotesk (Google Fonts).
 
