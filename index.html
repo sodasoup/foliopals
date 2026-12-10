@@ -1,0 +1,839 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>foliopals: review a portfolio, get yours reviewed</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="foliopals is a whiteboard of portfolios. Give one honest review, and yours unlocks one back.">
+<link rel="icon" href="assets/laptop.webp">
+<style>.rv{opacity:1!important;transform:none!important}</style>
+<style>.sc-placeholder{background:color-mix(in srgb,currentColor 8%,transparent);border:1px solid color-mix(in srgb,currentColor 50%,transparent);border-radius:2px;box-sizing:border-box;overflow:hidden}@keyframes sc-shine{0%{background-position:100% 50%}100%{background-position:0% 50%}}html.sc-dc-streaming .sc-placeholder,html.sc-dc-streaming .sc-interp.sc-missing{position:relative;background:color-mix(in srgb,currentColor 5%,transparent);border-color:transparent}html.sc-dc-streaming .sc-placeholder::before,html.sc-dc-streaming .sc-interp.sc-missing::before{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(217,119,87,0) 25%,rgba(247,225,211,.95) 37%,rgba(217,119,87,0) 63%);background-size:400% 100%;animation:sc-shine 1.4s ease infinite}html.sc-dc-streaming .sc-placeholder:nth-child(n+9 of .sc-placeholder)::before,html.sc-dc-streaming .sc-interp.sc-missing:nth-child(n+9 of .sc-interp.sc-missing)::before{animation:none;background:color-mix(in srgb,currentColor 8%,transparent)}.sc-placeholder-error{padding:4px 8px;font:11px/1.4 ui-monospace,monospace;color:color-mix(in srgb,currentColor 70%,transparent);word-break:break-word}.sc-interp.sc-missing{display:inline-block;width:2em;height:1em;overflow:hidden;vertical-align:text-bottom;background:rgba(255,255,255,.3);border:1px solid rgba(0,0,0,.5);border-radius:2px;box-sizing:border-box;color:transparent;user-select:none}.sc-interp.sc-unresolved{font-family:ui-monospace,monospace;font-size:.85em;color:color-mix(in srgb,currentColor 50%,transparent);background:color-mix(in srgb,currentColor 10%,transparent);border-radius:3px;padding:0 3px}.sc-host.sc-has-error{position:relative}.sc-logic-error{position:absolute;top:8px;left:8px;z-index:2147483647;max-width:60ch;padding:6px 10px;background:#b00020;color:#fff;font:12px/1.4 ui-monospace,monospace;border-radius:4px;white-space:pre-wrap;pointer-events:none}@media print{@page{margin: 0.5cm;}figure,table{break-inside: avoid;}#dc-root,#dc-root > .sc-host{height: auto;}*,*::before,*::after{print-color-adjust: exact;-webkit-print-color-adjust: exact;backdrop-filter: none !important;-webkit-backdrop-filter: none !important;animation-delay: -99s !important;animation-duration: .001s !important;animation-iteration-count: 1 !important;animation-fill-mode: both !important;animation-play-state: running !important;transition-duration: 0s !important;}}</style>
+
+
+<meta charset="utf-8">
+<title>foliopals: review a portfolio, get yours reviewed</title>
+
+
+
+
+<style>@media print{html{-webkit-print-color-adjust:exact;print-color-adjust:exact}[data-dc-editor-overlay],[data-omelette-chrome],[data-noncommentable]{display:none!important}}</style>
+<style>x-dc{display:none!important}</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Benne&amp;family=Familjen+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet"><style>
+body{margin:0;background:#F5F4FF;color:#130A4F;font-family:'Familjen Grotesk','Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#1d00ff}a:hover{color:#130A4F}
+*{box-sizing:border-box}
+.fp{--base:#F5F4FF;--blue:#1d00ff;--ink:#130A4F;--neon:#FFFD61;--pink:#FFBAF5;--cyan:#4DFFFC;--muted:#4A46A0;overflow-x:hidden;background-color:var(--base);background-image:radial-gradient(rgba(29,0,255,.16) 1.1px,transparent 1.3px);background-size:24px 24px}
+.disp{font-family:'Benne',Georgia,serif;font-weight:400;letter-spacing:-.01em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.nav{position:sticky;top:0;z-index:50;padding:14px 0}
+.nav-in{display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:#fff;border:2px solid var(--blue);border-radius:999px;padding:8px 8px 8px 10px;box-shadow:4px 4px 0 var(--blue)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.logo-c{width:40px;height:40px;border-radius:50%;border:2px solid var(--blue);background:#fff;display:grid;place-items:center;box-shadow:2px 2px 0 var(--blue);overflow:hidden}
+.logo-c img{width:30px}
+.logo b{font-family:'Benne',Georgia,serif;font-weight:400;font-size:26px;padding-top:3px}
+.nav-links{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
+.nav-links a{color:var(--ink);text-decoration:none;font-size:14px;font-weight:500}
+.nav-links a:hover{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:2px solid var(--blue);background:#fff;color:var(--ink);font:500 15px/1 'Familjen Grotesk',sans-serif;text-decoration:none;box-shadow:3px 3px 0 var(--blue);transition:transform .15s,box-shadow .15s;cursor:pointer}
+.btn:hover{transform:translate(-1px,-2px);box-shadow:4px 5px 0 var(--blue);color:var(--ink)}
+.btn.pri{background:var(--blue);color:#fff}
+.btn.pri:hover{color:#fff}
+.btn.neon{background:var(--neon)}
+.btn.lg{min-height:56px;padding:0 28px;font-size:17px}
+.sticker{display:inline-block;font-family:'Benne',Georgia,serif;font-size:20px;line-height:1;padding:9px 14px 6px;border:2px solid var(--blue);border-radius:12px;box-shadow:0 0 0 4px #fff,4px 6px 0 4px var(--blue);background:var(--neon);color:var(--ink);white-space:nowrap}
+.win{background:#fff;border:2px solid var(--blue);border-radius:14px;box-shadow:6px 7px 0 var(--blue);overflow:hidden}
+.win .bar{height:26px;border-bottom:2px solid var(--blue);display:flex;align-items:center;gap:5px;padding:0 10px;font-size:11px;color:var(--muted)}
+.win .bar i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--blue)}
+.win .bar i:nth-child(1){background:var(--pink)}.win .bar i:nth-child(2){background:var(--neon)}.win .bar i:nth-child(3){background:var(--cyan)}
+.win .bar span{margin-left:6px}
+.win img.shot{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.note{background:#fff;border:1.5px solid #C9C5F7;padding:34px 14px 14px;font-family:'Benne',Georgia,serif;font-size:19px;line-height:1.05;box-shadow:0 10px 18px -10px rgba(29,0,255,.5);position:relative}
+.note small{display:block;font-family:'Familjen Grotesk',sans-serif;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.note img{position:absolute;top:-14px;left:50%;height:50px;margin-left:-14px}
+.obj{position:absolute;pointer-events:none;will-change:transform}
+.kicker{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--blue);margin-bottom:14px}
+.h2{font-family:'Benne',Georgia,serif;font-weight:400;font-size:clamp(40px,5.4vw,72px);line-height:.95;margin:0 0 18px}
+.lede{font-size:18px;line-height:1.45;color:var(--ink);max-width:560px;margin:0}
+.sec{padding:120px 0;position:relative}
+.rv{opacity:0;transform:translateY(36px) rotate(var(--rr,0deg));transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:translateY(0) rotate(var(--rr,0deg))}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}.rv.d4{transition-delay:.32s}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-10px) rotate(var(--r,0deg))}}
+@keyframes wiggle{0%,100%{transform:rotate(var(--r,0deg))}50%{transform:rotate(calc(var(--r,0deg) + 4deg))}}
+@keyframes travel{0%{left:8%;transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-34px) rotate(6deg)}100%{left:82%;transform:translateY(0) rotate(-6deg)}}
+@keyframes travelback{0%{left:82%;transform:translateY(0) rotate(6deg)}50%{transform:translateY(34px) rotate(-6deg)}100%{left:8%;transform:translateY(0) rotate(6deg)}}
+@keyframes press{0%{transform:scale(1.7) rotate(var(--r,0deg));opacity:0}70%{transform:scale(.94) rotate(var(--r,0deg));opacity:1}100%{transform:scale(1) rotate(var(--r,0deg));opacity:1}}
+@keyframes ink{from{transform:scale(1.8) rotate(-14deg);opacity:0}to{transform:scale(1) rotate(-14deg);opacity:1}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 4px rgba(255,253,97,.6)}50%{box-shadow:0 0 0 10px rgba(255,253,97,.1)}}
+@keyframes marq{to{transform:translateX(-50%)}}
+/* hero */
+.hero{padding:70px 0 120px;position:relative}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero h1{font-family:'Benne',Georgia,serif;font-weight:400;font-size:clamp(50px,6.4vw,96px);line-height:.88;margin:0 0 24px;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;background:var(--neon);padding:0 .12em;border-radius:.12em;box-shadow:inset 0 -2px 0 rgba(29,0,255,.15)}
+.hero h1 .pl{display:inline-block;background:#4DFFFC;padding:0 .12em;border-radius:.12em;transform:rotate(1.5deg);margin-top:.06em}
+.hero h1 .sw{display:inline-block;background:var(--pink);padding:0 .12em;border-radius:.12em;transform:rotate(-2deg)}
+.desk{position:relative;height:620px}
+.og-line{display:flex;align-items:center;gap:12px;margin-top:26px;font-size:14px;color:var(--muted);flex-wrap:wrap}
+.prog{width:160px;height:10px;border:1.5px solid var(--blue);border-radius:99px;background:#fff;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--neon);border-right:1.5px solid var(--blue)}
+.seal{position:absolute;inset:26px 0 0 0;display:grid;place-items:center;background:rgba(255,186,245,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);transition:opacity .6s,transform .6s}
+.seal span{font-family:'Benne',Georgia,serif;font-size:26px;line-height:.95;text-align:center;background:var(--pink);border:2px solid var(--blue);border-radius:14px;padding:14px 18px 10px;box-shadow:0 0 0 4px #fff,4px 6px 0 4px var(--blue);transform:rotate(-3deg)}
+.seal span small{display:block;font-family:'Familjen Grotesk',sans-serif;font-size:11px;margin-top:6px}
+/* marquee */
+.marq{border-block:2px solid var(--blue);background:var(--neon);overflow:hidden;white-space:nowrap;padding:14px 0}
+.marq div{display:inline-flex;gap:40px;animation:marq 30s linear infinite;font-family:'Benne',Georgia,serif;font-size:28px;padding-top:3px}
+.marq span{display:inline-flex;align-items:center;gap:40px}
+.marq b{font-weight:400;color:var(--blue)}
+/* swap story */
+.swap{position:relative;padding:40px 0 30px}
+.swap-pin{position:relative;min-height:600px;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:40px;align-items:center}
+.steps{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.steps li{padding:0;border-radius:16px;border:2px solid transparent;opacity:.38;transition:opacity .35s,background .35s,border-color .35s,transform .35s}
+.stepb{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;padding:12px 14px;width:100%;text-align:left;background:none;border:0;font:inherit;color:inherit;cursor:pointer;border-radius:14px}
+.stepb:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.steps li .n{width:30px;height:30px;border-radius:50%;border:2px solid var(--blue);display:grid;place-items:center;font-size:13px;font-weight:600;background:#fff}
+.steps li b{display:block;font-family:'Benne',Georgia,serif;font-weight:400;font-size:24px;line-height:1;padding-top:3px}
+.steps li p{margin:5px 0 0;font-size:14px;line-height:1.4;color:var(--muted);max-height:0;overflow:hidden;transition:max-height .4s}
+.steps li.act{opacity:1;background:#fff;border-color:var(--blue);box-shadow:4px 4px 0 var(--blue);transform:translateX(6px)}
+.steps li.act .n{background:var(--neon)}
+.steps li.act p{max-height:80px}
+.steps li.done{opacity:.75}
+.steps li.done .n{background:var(--blue);color:#fff}
+.stage{position:relative;height:520px;max-width:640px;width:100%;margin:0 auto}
+.stage .theirs{position:absolute;left:0;top:20px;width:320px;transform:rotate(-2.5deg)}
+.stage .yours{position:absolute;left:300px;top:220px;width:320px;transform:rotate(2deg)}
+.stage .lbl{position:absolute;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--muted)}
+.mini-site{aspect-ratio:16/10;padding:18px;background:#E9F1EC;position:relative}
+.mini-site h5{margin:0 0 4px;font:700 22px/1 'Helvetica Neue',Arial,sans-serif;color:#0E1714;letter-spacing:-.02em}
+.mini-site p{margin:0 0 12px;font:12px 'Helvetica Neue',Arial,sans-serif;color:#22352D}
+.mini-site .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mini-site .cards i{height:54px;border-radius:8px;background:#fff;display:block}
+.mini-site .cards i:nth-child(2){background:#22352D}
+.pin{position:absolute;width:26px;height:26px;border-radius:50% 50% 50% 0;transform:rotate(-45deg) scale(0);background:var(--neon);border:2px solid var(--blue);display:grid;place-items:center;transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.pin b{transform:rotate(45deg);font-size:12px}
+.on1 .pin{transform:rotate(-45deg) scale(1)}
+.on1 .pin.p2{transition-delay:.15s}
+.letter{position:absolute;left:30px;top:250px;width:250px;background:#fff;border:2px solid var(--blue);border-radius:12px;padding:20px 14px 12px;box-shadow:4px 5px 0 var(--blue);opacity:0;transform:translateY(30px) rotate(-3deg);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.letter::before{content:"";position:absolute;left:10px;right:10px;top:0;height:6px;border-radius:0 0 4px 4px;background:repeating-linear-gradient(-45deg,#FFBAF5 0 9px,#fff 9px 13px,#1d00ff 13px 22px,#fff 22px 26px)}
+.letter small{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:6px 0 4px}
+.letter .ln{height:7px;border-radius:4px;background:#DDDAF8;margin:5px 0;width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.on1 .letter{opacity:1;transform:translateY(0) rotate(-3deg)}
+.on1 .letter .ln{width:100%}.on1 .letter .ln.s{width:62%}
+.on2 .letter{opacity:0;transform:translateY(-20px) scale(.6) rotate(8deg)}
+.env{position:absolute;left:0;top:0;width:96px;height:64px;background:#fff;border:2px solid var(--blue);border-radius:6px;box-shadow:3px 3px 0 var(--blue);overflow:hidden;z-index:5}
+.env::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:repeating-linear-gradient(-45deg,#FFBAF5 0 8px,#fff 8px 11px,#1d00ff 11px 19px,#fff 19px 22px)}
+.env::after{content:"";position:absolute;left:-2px;right:-2px;top:-2px;height:38px;background:#F5F4FF;border-bottom:2px solid var(--blue);clip-path:polygon(0 0,100% 0,50% 100%)}
+.env i{position:absolute;right:7px;top:12px;width:16px;height:20px;background:var(--neon);border:1.5px dashed var(--blue);z-index:2}
+.mailbox{position:absolute;left:540px;top:120px;width:86px;height:110px}
+.mailbox .flag{transform-origin:62px 44px;transform:rotate(90deg);transition:transform .5s cubic-bezier(.3,1.7,.5,1)}
+.on3 .mailbox .flag{transform:rotate(0)}
+.on3 .mailbox .flag rect{fill:#ff5a4f}
+.on3 .seal{opacity:0;transform:scale(1.05);pointer-events:none}
+.open-st{position:absolute;right:-14px;top:-18px;transform:rotate(6deg) scale(0);transition:transform .45s cubic-bezier(.3,1.6,.5,1);font-size:16px}
+.on3 .open-st{transform:rotate(6deg) scale(1)}
+.stp{position:absolute;display:inline-block;padding:5px;background:radial-gradient(circle,transparent 2.4px,#fff 2.9px) -4.5px -4.5px/9px 9px;filter:drop-shadow(0 0 .8px #1d00ff) drop-shadow(2px 3px 0 rgba(29,0,255,.3));opacity:0}
+.stp b{display:block;font-family:'Benne',Georgia,serif;font-weight:400;font-size:17px;line-height:1;padding:8px 11px 5px;border:1.5px solid var(--blue);background:var(--fill,#FFFD61);color:var(--ink);white-space:nowrap}
+.stp b small{display:block;font-family:'Familjen Grotesk',sans-serif;font-size:9px;letter-spacing:.08em;text-transform:uppercase;margin-top:3px;opacity:.75}
+.on4 .stage .stp{animation:press .45s cubic-bezier(.3,1.4,.5,1) forwards}
+.on4 .stage .stp.b{animation-delay:.18s}
+.pals-st{position:absolute;left:250px;top:150px;transform:rotate(-4deg) scale(0);transition:transform .5s cubic-bezier(.3,1.6,.5,1) .3s;background:var(--pink);font-size:22px}
+.on4 .pals-st{transform:rotate(-4deg) scale(1)}
+.caps{position:relative;max-width:520px;margin:6px auto 0;height:96px}
+.caps p{position:absolute;left:0;right:0;top:0;margin:0;padding:14px 18px 15px;background:#fff;border:2px solid var(--blue);border-radius:16px;box-shadow:4px 4px 0 var(--blue);font-size:16px;line-height:1.4;opacity:0;transform:translateY(8px) rotate(-.6deg);transition:opacity .35s,transform .35s;pointer-events:none}
+.caps p.on{opacity:1;transform:translateY(0) rotate(-.6deg)}
+.caps p::before{content:"";position:absolute;left:44px;top:-11px;width:18px;height:18px;background:#fff;border-left:2px solid var(--blue);border-top:2px solid var(--blue);transform:rotate(45deg)}
+.caps small{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--blue);margin-bottom:3px}
+.dots{display:flex;gap:6px;margin-top:20px}
+.dots i{width:28px;height:6px;border-radius:99px;background:#DDDAF8;transition:background .3s}
+.dots i.on{background:var(--blue)}
+/* cards */
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:50px}
+.card{background:#fff;border:2px solid var(--blue);border-radius:20px;padding:26px 22px 24px;box-shadow:5px 6px 0 var(--blue)}
+.card .ic{width:46px;height:46px;border-radius:14px;border:2px solid var(--blue);display:grid;place-items:center;margin-bottom:16px;background:var(--neon)}
+.card h3{font-family:'Benne',Georgia,serif;font-weight:400;font-size:28px;line-height:1;margin:0 0 8px}
+.card p{margin:0;font-size:15px;line-height:1.45;color:var(--muted)}
+/* tones */
+.tones{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:50px;align-items:center}
+.tone-tabs{display:flex;gap:10px;margin:26px 0 0;flex-wrap:wrap}
+.tone-tabs button{min-height:48px;padding:0 20px;border-radius:999px;border:2px solid var(--blue);background:#fff;font:500 16px 'Familjen Grotesk',sans-serif;color:var(--ink);cursor:pointer;box-shadow:3px 3px 0 var(--blue)}
+.tone-tabs button.on{transform:translate(-1px,-2px);box-shadow:4px 5px 0 var(--blue)}
+.review{background:#fff;border:2px solid var(--blue);border-radius:20px;padding:30px 26px 24px;box-shadow:7px 8px 0 var(--blue);position:relative}
+.review::before{content:"";position:absolute;left:18px;right:18px;top:0;height:8px;border-radius:0 0 5px 5px;background:repeating-linear-gradient(-45deg,#FFBAF5 0 10px,#fff 10px 14px,#1d00ff 14px 24px,#fff 24px 28px)}
+.review dt{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--blue);margin:14px 0 4px}
+.review dd{margin:0;font-size:17px;line-height:1.45}
+.review .tag{position:absolute;right:-16px;top:-22px;transform:rotate(5deg)}
+.review .ex{font-size:12px;color:var(--muted);margin:0 0 4px}
+/* stamps */
+.album{display:flex;flex-wrap:wrap;gap:22px 16px;justify-content:center;margin-top:54px}
+.album .stp{position:relative;opacity:0}
+.album .stp b{font-size:24px;padding:14px 18px 10px}
+.album .stp b small{font-size:10px}
+.album.in .stp{animation:press .5s cubic-bezier(.3,1.4,.5,1) forwards}
+.album.in .stp:nth-child(2){animation-delay:.15s}.album.in .stp:nth-child(3){animation-delay:.3s}.album.in .stp:nth-child(4){animation-delay:.45s}.album.in .stp:nth-child(5){animation-delay:.6s}
+.album .stp::after{content:"";position:absolute;right:-12px;top:-12px;width:46px;height:46px;border-radius:50%;border:2px solid rgba(29,0,255,.6);background:repeating-linear-gradient(0deg,transparent 0 6px,rgba(29,0,255,.45) 6px 8px);opacity:0}
+.album.in .stp::after{animation:ink .3s ease-out forwards;animation-delay:inherit}
+.og b{background:linear-gradient(135deg,#FFFD61,#FFBAF5 60%,#4DFFFC)}
+/* pals */
+.pals{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;align-items:center}
+.pal-track{position:relative;height:260px;border:2px dashed #B9B4F2;border-radius:24px;background:rgba(255,255,255,.5)}
+.av{position:absolute;top:50%;width:96px;height:96px;margin-top:-48px;border-radius:50%;border:2px solid var(--blue);display:grid;place-items:center;font-family:'Benne',Georgia,serif;font-size:34px;box-shadow:4px 5px 0 var(--blue);z-index:2}
+.av.a{left:6%;background:var(--neon)}.av.b{right:6%;background:var(--cyan)}
+.flyer{position:absolute;top:96px;width:70px;height:46px;background:#fff;border:2px solid var(--blue);border-radius:5px;box-shadow:2px 2px 0 var(--blue);overflow:hidden}
+.flyer::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:repeating-linear-gradient(-45deg,#FFBAF5 0 7px,#fff 7px 10px,#1d00ff 10px 17px,#fff 17px 20px)}
+.flyer::after{content:"";position:absolute;left:-2px;right:-2px;top:-2px;height:27px;background:#F5F4FF;border-bottom:2px solid var(--blue);clip-path:polygon(0 0,100% 0,50% 100%)}
+.flyer.f1{animation:travel 3.2s ease-in-out infinite}
+.flyer.f2{animation:travelback 3.2s ease-in-out infinite 1.6s;top:130px}
+.pal-badge{position:absolute;left:50%;bottom:18px;transform:translateX(-50%) rotate(-3deg);background:var(--pink)}
+.ticks{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-direction:column;gap:14px}
+.ticks li{display:grid;grid-template-columns:30px 1fr;gap:12px;font-size:16px;line-height:1.45}
+.ticks li span.c{width:28px;height:28px;border-radius:50%;border:2px solid var(--blue);display:grid;place-items:center;background:#fff}
+.ticks b{font-weight:600}
+/* clubs */
+.clubs{background:#130A4F;color:#F5F4FF;border-block:2px solid var(--blue);background-image:radial-gradient(rgba(245,244,255,.12) 1.1px,transparent 1.3px);background-size:24px 24px}
+.clubs .kicker{color:var(--neon)}
+.clubs .lede{color:#E2E0FF}
+.club-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:50px;align-items:center}
+.club-board{position:relative;height:520px;border:2px solid #F5F4FF;border-radius:24px;background:#F5F4FF;background-image:radial-gradient(rgba(29,0,255,.18) 1.1px,transparent 1.3px);background-size:22px 22px;overflow:hidden;color:var(--ink);box-shadow:8px 9px 0 var(--neon)}
+.frame{position:absolute;border:2.5px dashed var(--blue);border-radius:18px}
+.frame b{position:absolute;left:14px;top:-17px;background:#fff;border:2px solid var(--blue);border-radius:99px;padding:5px 12px 2px;font-family:'Benne',Georgia,serif;font-weight:400;font-size:18px;box-shadow:2px 2px 0 var(--blue)}
+.mwin{position:absolute;width:150px}
+.mwin .bar{height:16px}.mwin .bar i{width:6px;height:6px}
+.mwin .face{height:84px}
+.timer{position:absolute;right:18px;top:18px;background:var(--neon);border:2px solid var(--blue);border-radius:14px;padding:8px 14px;text-align:center;box-shadow:0 0 0 3px #fff,3px 4px 0 3px var(--blue);transform:rotate(2deg)}
+.timer small{display:block;font-size:9px;letter-spacing:.1em;text-transform:uppercase}
+.timer b{font:500 30px/1 'Familjen Grotesk',sans-serif;font-variant-numeric:tabular-nums}
+.sched{position:absolute;right:18px;top:108px;width:200px;background:#fff;border:2px solid var(--blue);border-radius:14px;padding:10px 12px;box-shadow:3px 3px 0 var(--blue);transform:rotate(-1deg)}
+.sched b.t{font-family:'Benne',Georgia,serif;font-weight:400;font-size:18px}
+.tl{list-style:none;margin:6px 0 0;padding:0}
+.tl li{display:grid;grid-template-columns:48px 14px 1fr;gap:6px;font-size:10.5px;min-height:28px;position:relative}
+.tl li .d{position:relative;display:flex;justify-content:center}
+.tl li .d i{width:11px;height:11px;border-radius:50%;border:2px solid var(--blue);background:#fff;z-index:1}
+.tl li:not(:last-child) .d::after{content:"";position:absolute;top:12px;bottom:-1px;left:50%;width:2px;margin-left:-1px;background:linear-gradient(var(--blue) var(--f,0%),#C9C5F7 var(--f,0%))}
+.tl li.past .d i{background:var(--blue)}
+.tl li.now .d i{background:var(--neon);animation:pulse 1.8s infinite}
+.tl li span.tm{color:var(--muted)}
+.curs{position:absolute;pointer-events:none}
+.curs .tag{position:absolute;left:14px;top:12px;font-size:10px;white-space:nowrap;background:#fff;border:1.5px dashed var(--blue);border-radius:3px 9px 9px 9px;padding:2px 7px}
+.curs.mod .tag{background:var(--neon);border-style:solid}
+.follow{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:var(--neon);border:2px solid var(--blue);border-radius:99px;padding:6px 14px;font-size:12px;box-shadow:3px 3px 0 var(--blue);white-space:nowrap}
+.bgrid{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.bgrid li{border:2px solid var(--blue);border-radius:18px;box-shadow:5px 5px 0 var(--blue);padding:20px 20px 22px;font-size:15px;line-height:1.45}
+.bgrid b{display:block;font-family:'Benne',Georgia,serif;font-weight:400;font-size:26px;line-height:1;margin-bottom:8px}
+@media (max-width:900px){.bgrid{grid-template-columns:minmax(0,1fr)}}
+.feat{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.feat li{border:1.5px solid rgba(245,244,255,.35);border-radius:16px;padding:14px 14px 12px}
+.feat li b{display:block;font-family:'Benne',Georgia,serif;font-weight:400;font-size:21px;color:#fff;margin-bottom:3px}
+.feat li span{font-size:13.5px;line-height:1.4;color:#D6D3FF}
+/* devices */
+.dev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:50px;align-items:center}
+.dev-tabs{display:inline-flex;border:2px solid var(--blue);border-radius:99px;overflow:hidden;margin-top:24px;box-shadow:3px 3px 0 var(--blue)}
+.dev-tabs button{min-height:46px;padding:0 20px;border:0;background:#fff;font:500 15px 'Familjen Grotesk',sans-serif;color:var(--ink);cursor:pointer}
+.dev-tabs button+button{border-left:2px solid var(--blue)}
+.dev-tabs button.on{background:var(--neon)}
+.dev-stage{position:relative;height:500px;display:grid;place-items:center}
+.phone{width:240px;aspect-ratio:9/17.6;border:2px solid var(--blue);border-radius:38px;background:#111;padding:12px;box-shadow:6px 7px 0 var(--blue);position:relative}
+.phone .scr{width:100%;height:100%;border-radius:28px;overflow:hidden;background:#FFE600;padding:56px 18px 18px;display:flex;flex-direction:column;gap:12px;font-family:'Helvetica Neue',Arial,sans-serif}
+.phone .notch{position:absolute;top:22px;left:50%;width:74px;height:18px;margin-left:-37px;border-radius:99px;background:#111}
+.phone .scr h6{margin:0;font-size:30px;line-height:.92;font-weight:700;letter-spacing:-.03em;color:#111}
+.phone .scr i{display:block;flex:1;border-radius:10px;background:#FF2B1C}
+.phone .scr i.s{flex:.55;background:#fff}
+.dev-desk .win{width:520px;max-width:100%}
+.dev-swap{transition:opacity .45s,transform .55s cubic-bezier(.3,1.3,.5,1)}
+/* postcards */
+.cards-fan{position:relative;height:500px;margin-top:40px}
+.pcard{position:absolute;top:40px;left:50%;width:440px;margin-left:-220px;background:#fff;border:2px solid var(--blue);border-radius:18px;padding:22px;box-shadow:7px 8px 0 var(--blue);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.pcard .win{box-shadow:4px 5px 0 var(--blue)}
+.pcard .stamp{position:absolute;right:-18px;top:-26px;width:76px;height:90px;padding:6px;background:radial-gradient(circle,transparent 2.6px,#fff 3.1px) -4.5px -4.5px/9px 9px;filter:drop-shadow(0 0 .8px #1d00ff) drop-shadow(2px 3px 0 rgba(29,0,255,.3));transform:rotate(6deg)}
+.pcard .stamp div{width:100%;height:100%;background:var(--neon);border:1.5px solid var(--blue);display:grid;place-items:center}
+.pcard .stamp img{width:44px}
+.pcard .lab{font-family:'Benne',Georgia,serif;font-size:22px;margin:14px 2px 0;display:flex;justify-content:space-between;align-items:center}
+.pcard .lab span{font-family:'Familjen Grotesk',sans-serif;font-size:12px;color:var(--muted)}
+.cards-fan .c1{transform:translateX(0) rotate(0)}
+.cards-fan .c2{transform:translateX(0) rotate(0)}
+.cards-fan.in .c1{transform:translateX(-250px) rotate(-7deg)}
+.cards-fan.in .c2{transform:translateX(250px) rotate(6deg)}
+/* free */
+.free{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:50px;align-items:center}
+.big-free{font-family:'Benne',Georgia,serif;font-size:clamp(120px,17vw,240px);line-height:.8;margin:0;color:var(--blue);text-shadow:6px 6px 0 var(--neon)}
+.meter{background:#fff;border:2px solid var(--blue);border-radius:20px;padding:24px;box-shadow:6px 7px 0 var(--blue)}
+.meter h4{font-family:'Benne',Georgia,serif;font-weight:400;font-size:28px;margin:0 0 6px}
+.meter .row{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin:14px 0 6px}
+.meter .bar{height:16px;border:2px solid var(--blue);border-radius:99px;overflow:hidden;background:var(--base)}
+.meter .bar i{display:block;height:100%;width:0;background:var(--pink);border-right:2px solid var(--blue);transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.og-card{margin-top:18px;background:var(--neon);border:2px solid var(--blue);border-radius:20px;padding:20px 22px;box-shadow:6px 7px 0 var(--blue);transform:rotate(-1deg)}
+.og-card b{font-family:'Benne',Georgia,serif;font-weight:400;font-size:26px}
+.og-card p{margin:6px 0 0;font-size:15px;line-height:1.45}
+/* final */
+.final{text-align:center;padding:140px 0 120px}
+.final h2{font-family:'Benne',Georgia,serif;font-weight:400;font-size:clamp(56px,8vw,120px);line-height:.9;margin:0 0 30px}
+.final .mb{width:150px;margin:0 auto 28px;animation:bob 3s ease-in-out infinite}
+.foot{border-top:2px solid var(--blue);background:#fff;padding:34px 0}
+.foot-in{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.foot-in nav{display:flex;gap:20px;flex-wrap:wrap;margin-left:auto;font-size:14px}
+.foot-in nav a{color:var(--ink)}
+.foot small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+@media (max-width:900px){
+.wrap{padding:0 18px}
+.hero-grid,.swap-pin,.tones,.pals,.club-grid,.dev,.free{grid-template-columns:minmax(0,1fr)}
+.desk{height:520px}
+.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.swap{height:auto}
+.swap-pin{position:relative;top:0;height:auto}
+.stage{transform:scale(.62);transform-origin:top left;height:340px}
+.feat{grid-template-columns:minmax(0,1fr)}
+.cards-fan.in .c1{transform:translateX(-60px) rotate(-7deg)}
+.cards-fan.in .c2{transform:translateX(60px) rotate(6deg)}
+.pcard{width:300px;margin-left:-150px}
+.nav-links{display:none}
+}
+@media (prefers-reduced-motion:reduce){.rv,.rv.in{transition:none;opacity:1;transform:none}.marq div,.flyer,.final .mb{animation:none}}
+
+/* ===== v2: nav CTAs ===== */
+.login{color:var(--ink);text-decoration:none;font-size:15px;font-weight:500;padding:10px 6px;min-height:44px;display:inline-flex;align-items:center}
+.login:hover{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+.mail-link{color:var(--ink);text-decoration:none;font-size:15px;font-weight:500;padding:10px 6px;min-height:44px;display:inline-flex;align-items:center;gap:6px}
+.mail-link::before{content:"";width:8px;height:8px;border-radius:50%;background:#FF5A4F}
+.mail-link:hover{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+.me-av{width:44px;height:44px;border-radius:50%;display:inline-grid;place-items:center;background:#FFFD61;border:2px solid var(--blue);color:var(--blue);font-weight:700;font-size:14px;text-decoration:none}
+.flat{color:var(--ink);font-size:16px;font-weight:500;text-decoration:underline;text-underline-offset:5px;min-height:44px;display:inline-flex;align-items:center;padding:0 6px}
+.flat:hover{color:var(--blue)}
+.try{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--ink);background:var(--neon);border:2px solid var(--blue);border-radius:99px;padding:6px 12px 5px;box-shadow:2px 2px 0 var(--blue);margin-bottom:16px}
+.try i{width:8px;height:8px;border-radius:50%;background:#ff5a4f;animation:pulse 1.6s infinite}
+.demo-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center}
+.demo-grid.rev{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+.panel{background:#fff;border:2px solid var(--blue);border-radius:22px;box-shadow:7px 8px 0 var(--blue);padding:22px;position:relative}
+.panel h4{font-family:'Benne',Georgia,serif;font-weight:400;font-size:26px;margin:0 0 4px;line-height:1}
+.mini-lbl{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--blue);margin:14px 0 6px}
+.muted{color:var(--muted)}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:0 12px;border:1.5px solid var(--blue);border-radius:99px;background:#fff;font-size:13px;font-weight:500;color:var(--ink);cursor:pointer}
+.chip.on{background:var(--neon);box-shadow:2px 2px 0 var(--blue)}
+.chip.ok{background:var(--neon)}
+.chip.miss{border-style:dashed;color:var(--muted);cursor:default}
+.field{margin-top:12px}
+.field label{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:6px}
+.field label span{font-weight:400;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.field label span.good{color:#127a3a}
+.field textarea,.field input{width:100%;border:1.5px solid var(--blue);border-radius:12px;padding:10px 12px;font:15px/1.4 'Familjen Grotesk',sans-serif;color:var(--ink);background:#fff;resize:vertical;min-height:72px}
+.field input{min-height:44px}
+.shotbox{position:relative;border:2px solid var(--blue);border-radius:12px;overflow:hidden;cursor:crosshair}
+.shotbox img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.dpin{position:absolute;width:30px;height:30px;margin:-30px 0 0 -2px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--neon);border:2px solid var(--blue);display:grid;place-items:center;animation:press .35s cubic-bezier(.3,1.5,.5,1)}
+.dpin b{transform:rotate(45deg);font-size:13px}
+.hint{font-size:13px;color:var(--muted);margin:8px 0 0}
+.send{width:100%;justify-content:center;margin-top:14px}
+.send[disabled]{opacity:.4;cursor:not-allowed;transform:none;box-shadow:3px 3px 0 var(--blue)}
+.pfeat{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:12px;max-width:480px}
+.pfeat li{font-size:14.5px;line-height:1.45;padding-left:16px;border-left:3px solid var(--blue)}
+.pfeat b{display:block;font-size:15px;margin-bottom:2px}
+.pals-li{display:grid;gap:6px}
+.pals-li div{display:flex;align-items:center;gap:8px;font-size:13.5px}
+.pals-li .pa{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--blue);display:grid;place-items:center;font-size:11px;font-weight:700;flex:none}
+.pals-li span.n{flex:1;min-width:0}
+.pals-li small{color:var(--muted);font-size:11.5px}
+.li-sm{display:inline-flex;align-items:center;gap:5px;min-height:30px;padding:0 10px;border-radius:99px;background:#0A66C2;color:#fff;border:1.5px solid var(--blue);font:600 12px 'Familjen Grotesk',sans-serif;cursor:pointer;white-space:nowrap}
+.li-sm i{font-style:normal;background:#fff;color:#0A66C2;border-radius:2px;padding:0 3px;font-weight:700;font-size:10px}
+.li-sm.done{background:#fff;color:var(--ink)}
+.todo small{display:block;color:var(--muted);font-size:11.5px}
+.lazy-def{margin:18px 0 0;max-width:470px;padding:14px 16px;border:2px dashed var(--blue);border-radius:14px;background:#fff;font-size:14.5px;line-height:1.45}
+.lazy-def b{display:block;font-family:'Benne',Georgia,serif;font-weight:400;font-size:22px;line-height:1;margin-bottom:4px}
+.mailed{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:360px;gap:12px}
+.mailed .env2{width:120px;height:80px;position:relative;background:#fff;border:2px solid var(--blue);border-radius:8px;box-shadow:4px 4px 0 var(--blue);overflow:hidden;animation:flyoff 1.4s cubic-bezier(.45,0,.3,1) forwards}
+.mailed .env2::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;background:repeating-linear-gradient(-45deg,#FFBAF5 0 8px,#fff 8px 11px,#1d00ff 11px 19px,#fff 19px 22px)}
+.mailed .env2::after{content:"";position:absolute;left:-2px;right:-2px;top:-2px;height:46px;background:#F5F4FF;border-bottom:2px solid var(--blue);clip-path:polygon(0 0,100% 0,50% 100%)}
+@keyframes flyoff{0%{transform:scale(.6) rotate(-8deg);opacity:0}30%{transform:scale(1) rotate(-3deg);opacity:1}70%{transform:translate(0,-10px) rotate(4deg)}100%{transform:translate(260px,-160px) scale(.4) rotate(14deg);opacity:0}}
+.mailed b.big{font-family:'Benne',Georgia,serif;font-weight:400;font-size:36px;line-height:1}
+.tone-note{font-size:13px;background:var(--neon);border:1.5px solid var(--blue);border-radius:10px;padding:8px 10px;margin-bottom:6px}
+/* phone view demo */
+.asked{font-size:13px;background:var(--base);border:1.5px dashed var(--blue);border-radius:12px;padding:9px 12px;margin-top:16px;max-width:520px}
+.fallback{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin-top:10px;color:var(--muted)}
+.fallback a{font-weight:600}
+/* stamps demo */
+.stamp-btns{display:flex;flex-wrap:wrap;gap:6px 4px;margin-top:10px}
+.sbtn{position:relative;display:inline-block;padding:5px;background:radial-gradient(circle,transparent 2.4px,#fff 2.9px) -4.5px -4.5px/9px 9px;border:0;filter:drop-shadow(0 0 .8px #1d00ff) drop-shadow(2px 3px 0 rgba(29,0,255,.3));transform:rotate(-2deg);cursor:pointer;transition:transform .2s cubic-bezier(.3,1.6,.5,1);min-height:44px}
+.sbtn:nth-child(2n){transform:rotate(2deg)}
+.sbtn:hover{transform:rotate(0) scale(1.05)}
+.sbtn span{display:block;font-family:'Benne',Georgia,serif;font-size:18px;line-height:1;padding:9px 12px 6px;border:1.5px solid var(--blue);background:#fff;color:var(--ink)}
+.sbtn.on span{background:var(--fill,#FFFD61)}
+.sbtn.on::after{content:"";position:absolute;right:-10px;top:-12px;width:38px;height:38px;border-radius:50%;border:2px solid rgba(29,0,255,.6);background:repeating-linear-gradient(0deg,transparent 0 5px,rgba(29,0,255,.45) 5px 7px);transform:rotate(-14deg);animation:ink .3s ease-out}
+.rcard{display:flex;align-items:center;gap:12px;padding:14px;border:2px solid var(--blue);border-radius:18px;background:#fff;box-shadow:4px 4px 0 var(--blue)}
+.avs{width:52px;height:52px;border-radius:50%;border:2px solid var(--blue);display:grid;place-items:center;font-family:'Benne',Georgia,serif;font-size:22px;flex:none}
+.rcard b{display:block;font-weight:600;font-size:15px}
+.rcard small{display:block;color:var(--muted);font-size:12px}
+.counts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.counts span{font-size:12px;border:1.5px solid var(--blue);border-radius:99px;padding:4px 10px 3px;background:#fff;transition:background .3s,transform .3s}
+.counts span.bump{background:var(--neon);transform:scale(1.08)}
+/* profile demo */
+.prof{padding:0;overflow:hidden}
+.prof .ban{height:110px;background:repeating-linear-gradient(-45deg,#FFFD61 0 16px,#4DFFFC 16px 32px);border-bottom:2px solid var(--blue)}
+.prof .body{padding:0 22px 22px}
+.prof .ava{width:92px;height:92px;border-radius:50%;border:2px solid var(--blue);background:var(--neon);display:grid;place-items:center;font-family:'Benne',Georgia,serif;font-size:38px;margin-top:-46px;box-shadow:0 0 0 4px #fff,4px 5px 0 4px var(--blue)}
+.prof h4{font-size:34px;margin-top:10px}
+.prof .meta{font-size:14px;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.prof .links{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.prof .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:2px solid var(--blue);border-radius:14px;overflow:hidden;margin-top:6px}
+.prof .stats div{padding:10px;border-right:1.5px solid var(--blue)}
+.prof .stats div:last-child{border-right:0}
+.prof .stats div:first-child{background:var(--blue);color:#fff}
+.prof .stats b{display:block;font-family:'Benne',Georgia,serif;font-weight:400;font-size:28px;line-height:1}
+.prof .stats small{font-size:11px}
+.prof-media{display:flex;gap:14px;align-items:flex-end}
+.prof-media .win{flex:1}
+.mphone{width:92px;flex:none;aspect-ratio:9/17.6;border:2px solid var(--blue);border-radius:16px;background:#111;padding:5px;box-shadow:3px 4px 0 var(--blue);transform:rotate(-4deg);animation:press .4s cubic-bezier(.3,1.5,.5,1)}
+.mphone div{width:100%;height:100%;border-radius:11px;background:#fff;padding:14px 7px 7px;display:flex;flex-direction:column;gap:5px;font:700 11px/1 'Helvetica Neue',Arial,sans-serif}
+.mphone i{display:block;flex:1;border-radius:4px;background:#FFBAF5}
+.mphone i.c{background:#4DFFFC;flex:.6}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
+.tabs button{min-height:40px;padding:0 14px;border-radius:99px;border:1.5px solid var(--blue);background:#fff;font:500 14px 'Familjen Grotesk',sans-serif;color:var(--ink);cursor:pointer}
+.tabs button.on{background:var(--blue);color:#fff}
+.tabbox{margin-top:12px;border:1.5px solid var(--blue);border-radius:14px;padding:14px;min-height:150px;background:var(--base)}
+.tabbox dt{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--blue);margin:8px 0 2px}
+.tabbox dd{margin:0;font-size:14px;line-height:1.4}
+.todo{display:flex;align-items:center;gap:10px;font-size:14px;padding:6px 0;cursor:pointer}
+.todo input{width:20px;height:20px;accent-color:#1d00ff}
+.todo.done span{text-decoration:line-through;color:var(--muted)}
+.palrow{display:flex;align-items:center;gap:10px;margin-top:6px}
+.palrow .ring{display:flex}
+.palrow .ring span{width:34px;height:34px;border-radius:50%;border:2px solid var(--blue);display:grid;place-items:center;font-family:'Benne',Georgia,serif;font-size:14px;margin-left:-9px;box-shadow:0 0 0 2px #fff}
+.palrow .ring span:first-child{margin-left:0}
+.album-sm{display:flex;flex-wrap:wrap;gap:4px}
+.album-sm .s{position:relative;display:inline-block;padding:4px;background:radial-gradient(circle,transparent 2px,#fff 2.5px) -4px -4px/8px 8px;filter:drop-shadow(0 0 .8px #1d00ff)}
+.album-sm .s b{display:block;font-family:'Benne',Georgia,serif;font-weight:400;font-size:14px;line-height:1;padding:6px 8px 4px;border:1.5px solid var(--blue);background:var(--fill,#FFFD61)}
+.pmk{display:inline-flex;align-items:center;gap:5px;border:1.3px solid currentColor;border-radius:99px;padding:1px 8px 0 6px;color:var(--muted);font-size:11px;line-height:1.6}
+.pmk::before{content:"";width:15px;height:7px;background:repeating-linear-gradient(0deg,currentColor 0 1.2px,transparent 1.2px 3.5px);border-radius:2px}
+/* threads */
+.post{border:2px solid var(--blue);border-radius:18px;padding:22px 18px 16px;background:#fff;position:relative;box-shadow:5px 6px 0 var(--blue)}
+.post::before{content:"";position:absolute;left:14px;right:14px;top:0;height:7px;border-radius:0 0 4px 4px;background:repeating-linear-gradient(-45deg,#FFBAF5 0 9px,#fff 9px 13px,#1d00ff 13px 22px,#fff 22px 26px)}
+.ph{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}
+.av-s{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--blue);display:grid;place-items:center;font-family:'Benne',Georgia,serif;font-size:13px;flex:none}
+.flair{font-size:10px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;border:1.5px solid var(--blue);border-radius:99px;padding:2px 7px 1px;background:var(--neon)}
+.flair.op{background:var(--pink)}
+.cmt{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;margin-top:14px}
+.cmt .rail{display:flex;flex-direction:column;align-items:center;gap:4px}
+.cmt .line{flex:1;width:2px;background:#C9C5F7;border:0;padding:0;cursor:pointer;min-height:20px}
+.cmt .line:hover{background:var(--blue)}
+.cmt .txt{font-size:15px;line-height:1.45;margin:4px 0 6px}
+.acts{display:flex;align-items:center;gap:12px;font-size:13px}
+.star{display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:0 10px;border:1.5px solid var(--blue);border-radius:99px;background:#fff;font:500 13px 'Familjen Grotesk',sans-serif;color:var(--ink);cursor:pointer}
+.star.on{background:var(--neon)}
+.linkb{background:none;border:0;padding:6px 2px;font:600 13px 'Familjen Grotesk',sans-serif;color:var(--blue);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.composer{display:flex;gap:8px;margin-top:16px}
+.composer input{flex:1;min-width:0;min-height:44px;border:1.5px solid var(--blue);border-radius:99px;padding:0 16px;font:15px 'Familjen Grotesk',sans-serif;background:#fff;color:var(--ink)}
+.replying{font-size:12px;color:var(--muted);margin-top:10px}
+/* pals demo */
+.pal-flow{display:flex;flex-direction:column;gap:12px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.4;border:1.5px solid var(--blue);border-radius:14px;padding:12px;background:#fff;cursor:pointer}
+.check input{width:20px;height:20px;margin-top:2px;accent-color:#1d00ff;flex:none}
+.palsnow{border:7px solid transparent;border-radius:18px;background:linear-gradient(#F5F4FF,#F5F4FF) padding-box,repeating-linear-gradient(-45deg,#FFBAF5 0 10px,#fff 10px 14px,#1d00ff 14px 24px,#fff 24px 28px) border-box;padding:16px;animation:press .45s cubic-bezier(.3,1.4,.5,1)}
+.palsnow b{font-family:'Benne',Georgia,serif;font-weight:400;font-size:28px}
+.li-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:99px;background:#0A66C2;color:#fff;border:2px solid var(--blue);font:600 14px 'Familjen Grotesk',sans-serif;cursor:pointer;box-shadow:3px 3px 0 var(--blue)}
+.li-btn i{font-style:normal;background:#fff;color:#0A66C2;border-radius:3px;padding:0 4px;font-weight:700}
+.second{border:1.5px solid var(--blue);border-radius:14px;background:#fff;padding:14px;animation:press .45s cubic-bezier(.3,1.4,.5,1)}
+.verdict{display:inline-block;font-family:'Benne',Georgia,serif;font-size:22px;padding:6px 12px 3px;border:2px solid var(--blue);border-radius:10px;background:var(--neon);transform:rotate(-2deg);margin:6px 0}
+.wait{font-size:14px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.wait i{width:8px;height:8px;border-radius:50%;background:var(--blue);animation:pulse 1s infinite}
+/* moderation */
+.mods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:46px}
+.mcard{background:#fff;border:2px solid var(--blue);border-radius:20px;padding:22px;box-shadow:5px 6px 0 var(--blue)}
+.mcard h3{font-family:'Benne',Georgia,serif;font-weight:400;font-size:28px;line-height:1;margin:0 0 6px}
+.mcard p.d{margin:0 0 12px;font-size:14.5px;line-height:1.45;color:var(--muted)}
+.meterbar{height:10px;border:1.5px solid var(--blue);border-radius:99px;overflow:hidden;background:var(--base);margin-top:8px}
+.meterbar i{display:block;height:100%;transition:width .3s,background .3s}
+.warn{margin-top:12px;border:2px solid #c2410c;background:#FFF1E8;color:#7a2a06;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.4;animation:press .35s ease-out}
+.okmsg{margin-top:12px;border:2px solid var(--blue);background:var(--neon);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.4;animation:press .35s ease-out}
+.reasons{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.reasons button{text-align:left;min-height:42px;border:1.5px solid var(--blue);border-radius:12px;background:#fff;padding:0 12px;font:14px 'Familjen Grotesk',sans-serif;color:var(--ink);cursor:pointer}
+.reasons button.on{background:var(--neon)}
+.sink{position:relative;height:150px;border:1.5px dashed #B9B4F2;border-radius:14px;margin-top:10px;overflow:hidden;background:rgba(245,244,255,.6)}
+.sink .c{position:absolute;left:50%;width:150px;margin-left:-75px;transition:top .8s cubic-bezier(.3,1.2,.5,1)}
+.sink .c .win{box-shadow:3px 3px 0 var(--blue)}
+.sink .c .face{height:44px}
+.switch{display:inline-flex;align-items:center;gap:10px;font-size:14px;cursor:pointer;min-height:44px}
+.switch span.t{width:46px;height:26px;border-radius:99px;border:2px solid var(--blue);background:#fff;position:relative;transition:background .2s}
+.switch span.t::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:var(--blue);transition:left .2s}
+.switch.on span.t{background:#FFBAF5}
+.switch.on span.t::after{left:23px}
+@media (max-width:900px){.demo-grid,.demo-grid.rev,.mods{grid-template-columns:minmax(0,1fr)}.prof .stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style><style data-dc-editor-style="">body:not([data-dc-editor-overlay-hidden]) [data-dc-editor-hover][data-dc-editor-hover-stroke]:not([data-dc-editor-selected]){filter:drop-shadow(0 0 calc(1*var(--dc-chrome-unit,1px)) color-mix(in srgb,#2a78d6 90%,transparent)) drop-shadow(0 0 calc(2*var(--dc-chrome-unit,1px)) color-mix(in srgb,#2a78d6 55%,transparent))!important;}body:not([data-dc-editor-overlay-hidden]):not([data-dc-editor-proxy="copy"]) [data-dc-editor-dragging],body:not([data-dc-editor-overlay-hidden]):not([data-dc-editor-proxy]) [data-dc-dragging],body[data-dc-editor-brk]:not([data-dc-editor-overlay-hidden]) [data-dc-drag-follower]{opacity:0.55!important;}:is(body:not([data-dc-editor-overlay-hidden]):not([data-dc-editor-proxy="copy"]) [data-dc-editor-dragging],body:not([data-dc-editor-overlay-hidden]):not([data-dc-editor-proxy]) [data-dc-dragging],body[data-dc-editor-brk]:not([data-dc-editor-overlay-hidden]) [data-dc-drag-follower]):where(:not([style*="outline-offset"])){outline:calc(2*var(--dc-chrome-unit,1px)) solid #2a78d6!important;outline-offset:calc(-1*var(--dc-chrome-unit,1px))!important;}body[data-dc-editor-proxy="move"]:not([data-dc-editor-overlay-hidden]) [data-dc-editor-dragging],body[data-dc-editor-proxy="move"]:not([data-dc-editor-overlay-hidden]) [data-dc-dragging],body[data-dc-editor-proxy="move"]:not([data-dc-editor-overlay-hidden]) [data-dc-editor-dragging]>*,body[data-dc-editor-proxy="move"]:not([data-dc-editor-overlay-hidden]) [data-dc-dragging]>*{opacity:0!important;outline:none!important;}[data-dc-editor-drag-proxy],[data-dc-editor-drag-proxy] *{pointer-events:none!important;}body[data-dc-editor-no-anchor],body[data-dc-editor-no-anchor] *{overflow-anchor:none!important;}body[data-dc-editor-on]:not([data-dc-editor-tool="interact"]) *{cursor:default!important;user-select:none!important;}body[data-dc-editor-on]:not([data-dc-editor-tool="interact"]) :not([data-dc-editor-overlay-root]):not([data-dc-editor-overlay-root] *){pointer-events:auto!important;transition:none!important;animation:none!important;}body[data-dc-editor-on][data-dc-editor-brk]:not([data-dc-editor-overlay-hidden]) [data-dc-editor-dragging]:not([data-dc-editor-overlay-root]) :not([data-dc-editor-overlay-root]),body[data-dc-editor-on][data-dc-editor-brk]:not([data-dc-editor-overlay-hidden]) [data-dc-dragging]:not([data-dc-editor-overlay-root]) :not([data-dc-editor-overlay-root]),body[data-dc-editor-on][data-dc-editor-brk]:not([data-dc-editor-overlay-hidden]) [data-dc-drag-follower]:not([data-dc-editor-overlay-root]),body[data-dc-editor-on][data-dc-editor-brk]:not([data-dc-editor-overlay-hidden]) [data-dc-drag-follower]:not([data-dc-editor-overlay-root]) :not([data-dc-editor-overlay-root]),body[data-dc-editor-move][data-dc-editor-brk]:not([data-dc-editor-overlay-hidden]) [data-dc-editor-dragging]:not([data-dc-editor-overlay-root]) :not([data-dc-editor-overlay-root]),body[data-dc-editor-move][data-dc-editor-brk]:not([data-dc-editor-overlay-hidden]) [data-dc-dragging]:not([data-dc-editor-overlay-root]) :not([data-dc-editor-overlay-root]),body[data-dc-editor-move][data-dc-editor-brk]:not([data-dc-editor-overlay-hidden]) [data-dc-drag-follower]:not([data-dc-editor-overlay-root]),body[data-dc-editor-move][data-dc-editor-brk]:not([data-dc-editor-overlay-hidden]) [data-dc-drag-follower]:not([data-dc-editor-overlay-root]) :not([data-dc-editor-overlay-root]){pointer-events:none!important;}body[data-dc-editor-move] :not([data-dc-editor-overlay-root]):not([data-dc-editor-overlay-root] *){pointer-events:auto!important;transition:none!important;animation-duration:0s!important;animation-delay:0s!important;}img[data-tool-layer]:not(#dc-no-such-id){pointer-events:none!important;}body[data-dc-editor-on] [data-dc-editor-clear]:not(#dc-no-such-id){pointer-events:none!important;}body[data-dc-editor-on][data-dc-editor-tool="rect"] *,body[data-dc-editor-on][data-dc-editor-tool="frame"] *,body[data-dc-editor-on][data-dc-editor-tool="grid"] *,body[data-dc-editor-on][data-dc-editor-tool="table"] *,body[data-dc-editor-on][data-dc-editor-tool="oval"] *,body[data-dc-editor-on][data-dc-editor-tool="arrow"] *,body[data-dc-editor-on][data-dc-editor-tool="line"] *{cursor:crosshair!important;}body[data-dc-editor-on][data-dc-editor-tool="text"] *{cursor:text!important;}body[data-dc-editor-on][data-dc-editor-tool="draw"] *{cursor:url('data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2216%22%20height=%2216%22%20viewBox=%220%200%2016%2016%22%3E%3Cpath%20d=%22M2%2014l1-4%208-8a2.1%202.1%200%200%201%203%203l-8%208-4%201z%22%20fill=%22%23333%22%20stroke=%22%23fff%22%20stroke-width=%221%22/%3E%3C/svg%3E') 1 15, crosshair!important;}body[data-dc-editor-on] [data-dc-editor-editing][contenteditable],body[data-dc-editor-on] [data-dc-editor-editing][contenteditable] *,body[data-dc-editor-on] [data-dc-editor-svg-editing]{cursor:text!important;}@supports (-webkit-touch-callout:none){body[data-dc-editor-on]:where([data-dc-editor-polish]):not([data-dc-editor-tool="interact"]) *{-webkit-user-select:none!important;-webkit-touch-callout:none!important;}body[data-dc-editor-on]:where([data-dc-editor-polish]) [data-dc-editor-editing],body[data-dc-editor-on]:where([data-dc-editor-polish]) [data-dc-editor-editing] *{-webkit-user-select:text!important;-webkit-touch-callout:default!important;}}body[data-dc-editor-polish] [data-dc-editor-editing]:not(:focus)::selection,body[data-dc-editor-polish] [data-dc-editor-editing]:not(:focus) ::selection{background-color:rgb(103 165 233 / 0.5);}body[data-dc-editor-on] [data-dc-editor-editing="import"]{outline:none!important;}body[data-dc-editor-table] :is(td,th)[data-dc-editor-editing]{outline:none!important;}@media screen{html:not([data-dc-canvas]):has(body[data-dc-editor-on]:not([data-dc-capturing]) .sc-host){background:var(--dc-editor-backdrop,#ededeb);}html:not([data-dc-canvas]) body[data-dc-editor-on]:not([data-dc-capturing]):has(.sc-host){background:var(--dc-editor-backdrop,#ededeb);}}html:not([data-dc-canvas]) body[data-dc-editor-on] .sc-host:not(.sc-host .sc-host){min-height:calc(100vh - var(--dc-editor-host-vpad,0px));}@media screen{html:not([data-dc-canvas]) body[data-dc-editor-on]:not([data-dc-capturing]) .sc-host:not(.sc-host .sc-host){background:var(--dc-editor-host-bg,#fff);}}html[data-dc-frameless],html[data-dc-frameless] body[data-dc-editor-on],html[data-dc-frameless] body[data-dc-editor-on] .sc-host:not(.sc-host .sc-host){background:transparent!important;min-height:0!important;}html:has(body[data-dc-capturing]),body[data-dc-capturing]{transition:none!important;}html[data-dc-canvas]{overflow:hidden;}html[data-dc-canvas] body[data-dc-editor-on] .sc-host:not(.sc-host .sc-host)::before{content:"";position:absolute;left:-100000px;top:-100000px;width:200000px;height:200000px;pointer-events:none;background:repeating-linear-gradient(45deg,var(--dc-editor-hatch-ink,rgba(0,0,0,.05)) 0 8px,transparent 8px 16px);clip-path:polygon(0 0,100% 0,100% 50%,50% 50%,50% 100%,0 100%);}</style></head>
+<body>
+<div id="dc-root"><div class="sc-host" data-sc-name="Main"><div class="fp"><header class="nav"><div class="wrap"><div class="nav-in">
+  <a class="logo" href="#top" aria-label="foliopals home"><span class="logo-c"><img src="assets/laptop.webp" alt=""></span><b>foliopals</b></a>
+  <nav class="nav-links" aria-label="Main"><a href="#how">How it works</a><a href="#community">Community</a><a href="#pricing">Pricing</a></nav>
+  
+  <a class="login" href="app.html">Log in</a>
+  <a class="btn pri" href="app.html">Get started for free</a>
+  
+  </div></div></header><section class="hero" id="top"><div class="wrap hero-grid">
+  <div>
+    <span class="kicker rv in" data-rv="hero">For early-career designers</span>
+    <h1 class="rv d1 in">Review a portfolio. <em>Get yours</em> <span class="sw">reviewed.</span> <span class="pl">Become pals!</span></h1>
+    <p class="lede rv d2 in">foliopals is a whiteboard of portfolios. Give one honest and intentional review, and yours unlocks one back.</p>
+    <div class="rv d3 in" style="display: flex; gap: 14px; flex-wrap: wrap; margin-top: 34px;">
+      
+      <a class="btn pri lg" href="app.html">Get started for free</a>
+      <a class="flat" href="app.html">Log in</a>
+      
+      
+    </div>
+    <div class="og-line rv d4 in"><span class="prog" aria-hidden="true"><i style="width: 46.7%;"></i></span><span><b style="color: rgb(19, 10, 79);"><span class="sc-interp">7</span> of 15</b> portfolios posted. The board opens at 15, and the first 70 people become ★ OG members.</span></div>
+  </div>
+  <div class="desk" aria-label="A desk covered in portfolios, notes and stickers">
+    <img class="obj" src="assets/paperstack.webp" alt="" style="width: 300px; left: -60px; top: 410px; transform: translateY(0px) rotate(-8deg);">
+    <img class="obj" src="assets/pen1.webp" alt="" style="width: 260px; right: -40px; top: 20px; transform: translateY(0px) rotate(128deg);">
+    <img class="obj" src="assets/rubiks.webp" alt="" style="width: 120px; right: 10px; top: 480px; transform: translateY(0px) rotate(12deg);">
+    <img class="obj" src="assets/clip1.webp" alt="" style="width: 44px; left: 40px; top: 30px; transform: translateY(0px) rotate(-20deg);">
+    <img class="obj" src="assets/scissors.webp" alt="" style="width: 170px; left: 220px; top: 520px; transform: translateY(0px) rotate(-14deg);">
+    <div class="win" style="position: absolute; left: 60px; top: 70px; width: 360px; transform: rotate(-3deg);">
+      <div class="bar"><i></i><i></i><i></i><span>shelbykho.com</span></div>
+      <img class="shot" src="assets/hero-before.webp" alt="A portfolio homepage with a four-circle Venn diagram">
+    </div>
+    <div class="win" style="position: absolute; left: 240px; top: 260px; width: 340px; transform: rotate(2.5deg);">
+      <div class="bar"><i></i><i></i><i></i><span>your-site.design</span></div>
+      <div style="position: relative;">
+        <div class="mini-site"><h5>Calm money, designed.</h5><p>Three fintech case studies</p><div class="cards"><i></i><i></i><i></i><i></i></div></div>
+        <div class="seal"><span>Give 1 review<br>to open yours<small>Each review you give opens yours for one back</small></span></div>
+      </div>
+    </div>
+    <div class="note" style="position: absolute; left: -10px; top: 250px; width: 190px; transform: rotate(-6deg);"><img src="assets/pin2.webp" alt=""><small>Shelby asks</small>Does this read as a product designer, or an illustrator?</div>
+    <span class="sticker" style="position: absolute; left: 330px; top: 34px; transform: rotate(7deg); --r: 7deg; animation: 2.6s ease-in-out 0s infinite normal none running wiggle;">roast me</span>
+    <span class="sticker" style="position: absolute; left: 470px; top: 230px; background: rgb(77, 255, 252); font-size: 17px; transform: rotate(-6deg);">✦ insightful</span>
+  </div></div></section><div class="marq" aria-hidden="true"><div><span>give one <b>✦</b> get one <b>✦</b> pins, not vibes <b>✦</b> no “looks clean!” allowed <b>✦</b> swap and you’re pals <b>✦</b> free for people who review <b>✦</b></span><span>give one <b>✦</b> get one <b>✦</b> pins, not vibes <b>✦</b> no “looks clean!” allowed <b>✦</b> swap and you’re pals <b>✦</b> free for people who review <b>✦</b></span></div></div><section class="swap" id="how" data-swap="1"><div class="wrap swap-pin">
+  <div>
+    <span class="kicker">How a swap works</span>
+    <h2 class="h2">Honest feedback, by mail.</h2>
+    <ol class="steps">
+      
+        <li class="done"><button type="button" class="stepb" aria-current="false"><span class="n"><span class="sc-interp">1</span></span><div><b><span class="sc-interp">Your portfolio starts sealed</span></b></div></button></li>
+      
+        <li class="done"><button type="button" class="stepb" aria-current="false"><span class="n"><span class="sc-interp">2</span></span><div><b><span class="sc-interp">Send a review to someone</span></b></div></button></li>
+      
+        <li class="done"><button type="button" class="stepb" aria-current="false"><span class="n"><span class="sc-interp">3</span></span><div><b><span class="sc-interp">Yours opens</span></b></div></button></li>
+      
+        <li class="act"><button type="button" class="stepb" aria-current="step"><span class="n"><span class="sc-interp">4</span></span><div><b><span class="sc-interp">Stamp it, swap back, be pals</span></b></div></button></li>
+      
+    </ol>
+    <div class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+  </div>
+  <div class=" on0 on1 on2 on3 on4">
+    <div class="stage" aria-label="Animation of a review swap">
+      <span class="lbl" style="left: 6px; top: -4px;">Theirs</span>
+      <div class="win theirs"><div class="bar"><i></i><i></i><i></i><span>priya.design</span></div>
+        <div style="position: relative;"><div class="mini-site" style="background: rgb(242, 238, 255);"><h5 style="color: rgb(19, 10, 79);">Priya Raman</h5><p style="color: rgb(74, 70, 160);">Product designer, health tech</p><div class="cards"><i></i><i style="background: rgb(199, 227, 255);"></i><i></i><i style="background: rgb(255, 217, 198);"></i></div></div>
+          <span class="pin" style="left: 46%; top: 30%;"><b>1</b></span><span class="pin p2" style="left: 18%; top: 62%;"><b>2</b></span></div></div>
+      <div class="letter"><small>Where did you stop?</small><span class="ln"></span><span class="ln s"></span><small>What would you change first?</small><span class="ln"></span><span class="ln s"></span></div>
+      <span class="lbl" style="left: 306px; top: 196px;">Yours</span>
+      <div class="win yours"><div class="bar"><i></i><i></i><i></i><span>you.design</span></div>
+        <div style="position: relative;"><img class="shot" src="assets/hero-before.webp" alt=""><div class="seal"><span style="font-size: 20px;">Sealed<small>Give 1 to open</small></span></div></div>
+        <span class="sticker open-st">Open for 1 review</span></div>
+      <svg class="mailbox" viewBox="0 0 86 110" aria-hidden="true"><path d="M8 52a22 22 0 0 1 44 0v40H8z" fill="#fff" stroke="#1d00ff" stroke-width="3" stroke-linejoin="round"></path><path d="M30 30h26a22 22 0 0 1 22 22v40H52" fill="#FFBAF5" stroke="#1d00ff" stroke-width="3" stroke-linejoin="round"></path><path d="M40 92v16" stroke="#1d00ff" stroke-width="3"></path><path d="M14 60h32" stroke="#1d00ff" stroke-width="2.5" stroke-linecap="round"></path><g class="flag"><path d="M62 44V18" stroke="#1d00ff" stroke-width="3"></path><rect x="62" y="18" width="16" height="12" fill="#1d00ff"></rect></g></svg>
+      <div class="env" style="transform: translate(420px, 300px) scale(1) rotate(-6deg); opacity: 0;"><i></i></div>
+      <span class="stp" style="left: 470px; top: 370px; --r: -6deg; --fill: #FFBAF5;"><b>✺ SUPER helpful<small>stamped</small></b></span>
+      <span class="stp b" style="left: 330px; top: 400px; --r: 5deg; --fill: #FFFD61;"><b>✦ Insightful<small>stamped</small></b></span>
+      <span class="sticker pals-st">you’re pals now</span>
+    </div>
+    <div class="caps" aria-live="polite">
+      <p class=""><small><span class="sc-interp">Step 1</span></small><span class="sc-interp">Post your portfolio. Nobody can review it until you’ve reviewed someone else.</span></p><p class=""><small><span class="sc-interp">Step 2</span></small><span class="sc-interp">Answer 3 questions in the tone they asked for. Drop pins if you want to be specific.</span></p><p class=""><small><span class="sc-interp">Step 2</span></small><span class="sc-interp">Send it off. It lands in their mailbox.</span></p><p class=""><small><span class="sc-interp">Step 3</span></small><span class="sc-interp">Sending one opens yours for one review back. Theirs lands in your mailbox.</span></p><p class="on"><small><span class="sc-interp">Step 4</span></small><span class="sc-interp">Stamp the review if it helped, like a thank-you they keep. Review each other and you’re pals.</span></p>
+    </div>
+  </div></div></section><section class="sec" id="try-review"><div class="wrap demo-grid">
+  <div>
+    <span class="try rv in" data-rv="tryreview"><i></i>Try it</span>
+    <h2 class="h2 rv d1 in">Leave a review.</h2>
+    <p class="lede rv d2 in">This is a review form. Answer Priya’s questions, and click her screenshot to drop a pin if you want to be specific (optional). Every answer has a minimum length, so nobody gets away with “looks clean!”. Reviews can also be reported for being lazy.</p>
+    <div class="lazy-def rv d3 in"><b>What counts as lazy?</b> A review that doesn’t help Priya fix anything: too vague to act on (“make it pop”), copied from another review, or only compliments. Being nice is welcome. Being only nice is lazy.</div>
+    <p class="hint rv d3 in">No time? Use <b>Fill a sample</b>, then send it.</p>
+  </div>
+  <div class="panel rv d2 in" style="--rr: .6deg;">
+    
+    
+      <div>
+        <div style="display: flex; align-items: center; gap: 10px; justify-content: space-between; flex-wrap: wrap;"><h4>Reviewing Priya Raman</h4><button type="button" class="linkb">Fill a sample</button></div>
+        <p class="tone-note">Priya asked for <b>straight</b>. No padding, no cruelty.</p>
+        <div class="shotbox" aria-label="Priya’s portfolio screenshot. Click to drop a pin.">
+          <div class="mini-site" style="background: rgb(242, 238, 255); padding: 26px;"><h5 style="color: rgb(19, 10, 79); font-size: 30px;">Priya Raman</h5><p style="color: rgb(74, 70, 160); font-size: 14px;">Product designer, health tech</p><div class="cards"><i style="height: 70px;"></i><i style="height: 70px; background: rgb(199, 227, 255);"></i><i style="height: 70px;"></i><i style="height: 70px; background: rgb(255, 217, 198);"></i></div></div>
+          
+        </div>
+        <p class="hint">Pins are optional: <b><span class="sc-interp">0</span></b> dropped. Click again to move the oldest one.</p>
+        <div class="field"><label for="rv-stop">Where did you stop or get lost? <span class=""><span class="sc-interp">0</span> / 80</span></label><textarea id="rv-stop" placeholder="The exact moment you lost interest, and why"></textarea></div>
+        <div class="field"><label for="rv-change">What would you change first, and why? <span class=""><span class="sc-interp">0</span> / 80</span></label><textarea id="rv-change" placeholder="One change, with your reasoning"></textarea></div>
+        <div class="counts" style="margin-top: 12px;"><span class="" style="border-style: dashed;">Pins: optional</span><span class="">Where you stopped</span><span class="">What to change</span></div>
+        <button type="button" class="btn pri send" disabled="">Mail it to Priya</button>
+      </div>
+    
+  </div></div></section><section class="sec" id="tones" style="padding-top: 40px;"><div class="wrap tones">
+  <div>
+    <span class="kicker rv in" data-rv="tones">Pick your tone</span>
+    <h2 class="h2 rv d1 in">Gentle? Straight? <br>Nah, roast me.</h2>
+    <p class="lede rv d2 in">Everyone picks how they want it. Reviewers see your tone preference before they write to you.</p>
+    <div class="tone-tabs rv d3 in" role="group" aria-label="Choose a tone">
+      
+        <button type="button" class="" aria-pressed="false" style="background: rgb(77, 255, 252);"><span class="sc-interp">Be gentle</span></button>
+      
+        <button type="button" class="on" aria-pressed="true" style="background: rgb(255, 253, 97);"><span class="sc-interp">Be straight</span></button>
+      
+        <button type="button" class="" aria-pressed="false" style="background: rgb(255, 186, 245);"><span class="sc-interp">Roast me</span></button>
+      
+    </div>
+  </div>
+  <div class="review rv d2 in" style="--rr: 1deg;">
+    <span class="sticker tag" style="background: rgb(255, 253, 97);"><span class="sc-interp">Be straight</span></span>
+    <p class="ex">Example notes on the same portfolio</p>
+    <dl style="margin: 0px;">
+      <dt>Where did you stop?</dt><dd><span class="sc-interp">The homepage. I scrolled for 20 seconds before I knew you’re a product designer.</span></dd>
+      <dt>What would you change first?</dt><dd><span class="sc-interp">Lead with the role you want in one sentence. Then show the work.</span></dd>
+    </dl>
+  </div></div></section><section class="sec" id="devices" style="padding-top: 40px;"><div class="wrap dev">
+  <div>
+    <span class="try rv in" data-rv="dev"><i></i>Try it</span>
+    <h2 class="h2 rv d1 in">Some recruiters look <br>through their phones.</h2>
+    <p class="lede rv d2 in">Reviewers open your live site right beside the questions, at desktop or phone size. Add a phone screenshot and it sits next to your desktop window on the community board.</p>
+    <div class="dev-tabs rv d3 in" role="group" aria-label="Screen size">
+      <button type="button" class="on" aria-pressed="true">Desktop</button>
+      <button type="button" class="" aria-pressed="false">Phone</button>
+    </div>
+    <p class="asked rv d3 in">Diego asked reviewers to look on: <b>Phone first</b>. His recruiters skim portfolios on their phones.</p>
+    <div class="fallback rv d4 in"><span>Site won’t show inside foliopals?</span><a href="#popup">Open a phone-sized window</a><a href="#tab">Open in a new tab</a></div>
+  </div>
+  <div class="dev-stage rv d2 in">
+    
+    
+      <div class="dev-desk dev-swap"><div class="win" style="transform: rotate(2deg);"><div class="bar"><i></i><i></i><i></i><span>diegoferreira.pt · desktop size</span></div><div style="aspect-ratio: 16 / 10; background: rgb(255, 230, 0); position: relative; padding: 30px; font-family: &quot;Helvetica Neue&quot;, Arial, sans-serif;"><div style="font-size: 64px; font-weight: 700; line-height: 0.85; letter-spacing: -0.04em; color: rgb(17, 17, 17);">Diego<br>Ferreira</div><div style="position: absolute; right: 26px; bottom: 26px; width: 42%; height: 44%; background: rgb(255, 43, 28); border-radius: 12px;"></div></div></div></div>
+    
+  </div></div></section><section class="sec" id="stamps"><div class="wrap">
+  <div style="text-align: center;">
+    <span class="kicker rv in" data-rv="stamps">Stamps</span>
+    <h2 class="h2 rv d1 in">Stamp what helped.</h2>
+    <p class="lede rv d2 in" style="margin: 0px auto;">When a review helps, stamp it, like giving a strong nod. Stamps collect in the reviewer’s album and on their profile card, so the best reviewers are easy to find.</p>
+    <div class="album in">
+      <span class="stp og" style="--r: -4deg;"><b>★ OG #1<small>first edition, first 70 only</small></b></span>
+      <span class="stp" style="--r: 3deg; --fill: #FFBAF5;"><b>✺ SUPER helpful<small>the best kind</small></b></span>
+      <span class="stp" style="--r: -2deg; --fill: #FFFD61;"><b>✦ Insightful<small>saw something new</small></b></span>
+      <span class="stp" style="--r: 4deg; --fill: #E8E5FF;"><b>◎ Precise<small>pointed at the exact spot</small></b></span>
+      <span class="stp" style="--r: -3deg; --fill: #FFFFFF;"><b>♥ Kind<small>honest and warm</small></b></span>
+    </div>
+  </div>
+  <div class="demo-grid" style="margin-top: 90px;">
+    <div class="post rv in" data-rv="stampdemo">
+      <span class="try" style="position: absolute; right: 16px; top: -18px; margin: 0px;"><i></i>Try it</span>
+      <div class="ph"><span class="av-s" style="background: rgb(77, 255, 252);">SL</span><span>From <b>Sofia Lindqvist</b></span><span class="pmk">15 Nov 2026, 11:51 am</span></div>
+      <div class="tabbox" style="background: rgb(255, 255, 255); min-height: 0px;"><dl style="margin: 0px;"><dt>Stopped at</dt><dd>The Venn diagram. I hovered every circle looking for a case study and found tooltips.</dd><dt>Change first</dt><dd>One sentence above the circles: what you do, and the role you want.</dd></dl></div>
+      <span class="mini-lbl">Stamp it</span>
+      <div class="stamp-btns">
+        <button type="button" class="sbtn" aria-pressed="false" style="--fill: #FFBAF5;"><span><span class="sc-interp">✺ SUPER helpful</span></span></button><button type="button" class="sbtn" aria-pressed="false" style="--fill: #FFFD61;"><span><span class="sc-interp">✦ Insightful</span></span></button><button type="button" class="sbtn" aria-pressed="false" style="--fill: #E8E5FF;"><span><span class="sc-interp">◎ Precise</span></span></button><button type="button" class="sbtn" aria-pressed="false" style="--fill: #FFFFFF;"><span><span class="sc-interp">♥ Kind</span></span></button>
+      </div>
+    </div>
+    <div>
+      <p class="lede rv in" style="margin-bottom: 18px;">Your stamps go straight onto Sofia’s card, where everyone on the board can see them.</p>
+      <div class="rcard rv d1 in"><span class="avs" style="background: rgb(77, 255, 252);">SL</span><div><b>Sofia Lindqvist</b><small>Interaction designer · Stockholm · 18 reviews given</small>
+        <div class="counts"><span class=""><span class="sc-interp">✺ SUPER helpful ×6</span></span><span class=""><span class="sc-interp">✦ Insightful ×9</span></span><span class=""><span class="sc-interp">◎ Precise ×7</span></span><span class=""><span class="sc-interp">♥ Kind ×0</span></span></div></div></div>
+    </div>
+  </div></div></section><section class="sec" id="profile" style="padding-top: 40px;"><div class="wrap demo-grid rev">
+  <div class="panel prof rv in" data-rv="profile" style="--rr: -.6deg;">
+    <div class="ban"></div>
+    <div class="body">
+      <span class="ava">SK</span>
+      <h4>Shelby Kho</h4>
+      <div class="meta">UI/UX designer · Singapore <span class="chip on" style="cursor: default; background: rgb(255, 186, 245);">Wants: <span class="sc-interp">Roast me</span></span></div>
+      <div class="links"><span class="chip" style="cursor: default;">shelbykho.com</span><span class="chip" style="cursor: default;">LinkedIn</span><span class="chip" style="cursor: default;">Instagram</span></div>
+      <span class="mini-lbl">Your portfolio</span>
+      <div class="prof-media"><div class="win"><div class="bar"><i></i><i></i><i></i><span>shelbykho.com</span></div><img class="shot" src="assets/hero-before.webp" alt="Shelby’s portfolio homepage"></div>
+        </div>
+      <span class="mini-lbl">Exchange record</span>
+      <div class="stats"><div><b>7</b><small>Given</small></div><div><b>5</b><small>Received</small></div><div><b><span class="sc-interp">3</span></b><small>Pals</small></div><div><b>100%</b><small>Swaps returned</small></div></div>
+      <span class="mini-lbl">Pals · <span class="sc-interp">3</span></span>
+      <div class="pals-li"><div><span class="pa" style="background: rgb(255, 186, 245);"><span class="sc-interp">NH</span></span><span class="n"><b><span class="sc-interp">Noor Haddad</span></b><small> · swapped <span class="sc-interp">12 Nov</span></small></span><button type="button" class="li-sm"><i>in</i><span class="sc-interp">Be pals on LinkedIn</span></button></div><div><span class="pa" style="background: rgb(77, 255, 252);"><span class="sc-interp">SL</span></span><span class="n"><b><span class="sc-interp">Sofia Lindqvist</span></b><small> · swapped <span class="sc-interp">15 Nov</span></small></span><button type="button" class="li-sm"><i>in</i><span class="sc-interp">Be pals on LinkedIn</span></button></div><div><span class="pa" style="background: rgb(255, 253, 97);"><span class="sc-interp">PR</span></span><span class="n"><b><span class="sc-interp">Priya Raman</span></b><small> · swapped <span class="sc-interp">20 Nov</span></small></span><button type="button" class="li-sm"><i>in</i><span class="sc-interp">Be pals on LinkedIn</span></button></div></div>
+      <span class="mini-lbl">Stamp album</span>
+      <div class="album-sm"><span class="s"><b style="background: linear-gradient(135deg, rgb(255, 253, 97), rgb(255, 186, 245) 60%, rgb(77, 255, 252));">★ OG #12</b></span><span class="s" style="--fill: #FFBAF5;"><b>✺ SUPER ×1</b></span><span class="s" style="--fill: #FFFD61;"><b>✦ Insightful ×2</b></span><span class="s" style="--fill: #fff;"><b>♥ Kind ×1</b></span></div>
+      <div class="tabs" role="tablist"><button type="button" role="tab" class="on" aria-selected="true"><span class="sc-interp">Given · 7</span></button><button type="button" role="tab" class="" aria-selected="false"><span class="sc-interp">Received · 5</span></button><button type="button" role="tab" class="" aria-selected="false"><span class="sc-interp">My checklist</span></button></div>
+      <div class="tabbox">
+        <div><div class="ph" style="font-size: 13px;"><span>To <b>Noor Haddad</b></span><span class="pmk">12 Nov 2026, 12:56 pm</span></div><dl style="margin: 0px;"><dt>Stopped at</dt><dd>The about page. It’s lovely, but long, and I lost track of what role you want.</dd><dt>Change first</dt><dd>One line at the top naming the team you want to join.</dd></dl></div>
+        
+        
+      </div>
+    </div>
+  </div>
+  <div>
+    <span class="try rv in"><i></i>Try it</span>
+    <h2 class="h2 rv d1 in">Your profile <br>keeps score.</h2>
+    <p class="lede rv d2 in">Everything you’ve given and received, the stamps you’ve earned, your pals, and a private checklist of fixes pulled from your reviews.</p>
+    <ul class="pfeat rv d3 in">
+      <li><b>The checklist</b>Under every review you get, jot down the fixes you’ll actually make. They collect in one private to-do list, each tagged with whose review it came from. Tick them off as you update your site, and your card shows when you last updated, so reviewers know it’s worth a second look.</li>
+      <li><b>Your pals</b>Everyone you’ve swapped with, with a button to be pals on LinkedIn too.</li>
+    </ul>
+    <span class="mini-lbl rv d2 in">How do you want feedback?</span>
+    <div class="tone-tabs rv d3 in" role="group" aria-label="Your tone" style="margin-top: 4px;">
+      <button type="button" class="" aria-pressed="false" style="background: rgb(77, 255, 252);"><span class="sc-interp">Be gentle</span></button><button type="button" class="" aria-pressed="false" style="background: rgb(255, 253, 97);"><span class="sc-interp">Be straight</span></button><button type="button" class="on" aria-pressed="true" style="background: rgb(255, 186, 245);"><span class="sc-interp">Roast me</span></button>
+    </div>
+    <div class="rv d4 in" style="margin-top: 18px;"><button type="button" class="btn"><span class="sc-interp">Add a phone screenshot</span></button></div>
+  </div></div></section><section class="sec" id="community"><div class="wrap demo-grid">
+  <div>
+    <span class="try rv in" data-rv="thread"><i></i>Try it</span>
+    <h2 class="h2 rv d1 in">Every review is <br>a comment thread.</h2>
+    <p class="lede rv d2 in">Reviews are public so everyone can learn from them. Anyone can reply. Star a reply to hyper-agree, collapse a thread with its line, and leave your own thoughts.</p>
+  </div>
+  <div class="post rv d2 in" style="--rr: .5deg;">
+    <div class="ph"><span class="av-s" style="background: rgb(77, 255, 252);">SL</span><b>Sofia Lindqvist</b><span class="flair">Reviewer</span><span class="muted">reviewed</span><b>Shelby’s portfolio</b></div>
+    <p class="txt" style="font-size: 15px; margin: 10px 0px 0px;"><b>Change first:</b> One sentence above the circles. Then a “See work” button.</p>
+    <div class="acts" style="margin-top: 10px;"><button type="button" class="star" aria-pressed="false"><span class="sc-interp">☆ Star this review · 9</span></button><span class="muted"><span class="sc-interp">3</span> comments</span></div>
+    
+      <div class="cmt">
+        <div class="rail"><span class="av-s" style="background: rgb(255, 253, 97);"><span class="sc-interp">SK</span></span><button type="button" class="line" aria-label="Collapse this thread"></button></div>
+        <div>
+          <div class="ph" style="font-size: 13px;"><b><span class="sc-interp">You</span></b><span class="flair op">OP</span><span class="pmk"><span class="sc-interp">15 Nov, 6:23 pm</span></span></div>
+          <div>
+            <p class="txt"><span class="sc-interp">Should the sentence replace the “hi! i’m minicom” bubble, or sit in the nav?</span></p>
+            <div class="acts"><button type="button" class="star" aria-pressed="false"><span class="sc-interp">☆ 4</span></button><button type="button" class="linkb">Reply</button></div>
+            
+              <div class="cmt">
+                <div class="rail"><span class="av-s" style="background: rgb(77, 255, 252);"><span class="sc-interp">SL</span></span></div>
+                <div><div class="ph" style="font-size: 13px;"><b><span class="sc-interp">Sofia Lindqvist</span></b><span class="flair">Reviewer</span><span class="pmk"><span class="sc-interp">15 Nov, 6:45 pm</span></span></div>
+                  <p class="txt"><span class="sc-interp">Replace the bubble’s job, keep the bubble. Let Minicom say it: “hi! i design apps. see work →”.</span></p><div class="acts"><button type="button" class="star" aria-pressed="false"><span class="sc-interp">☆ 11</span></button></div></div>
+              </div>
+            
+          </div>
+          
+        </div>
+      </div>
+    
+      <div class="cmt">
+        <div class="rail"><span class="av-s" style="background: rgb(255, 186, 245);"><span class="sc-interp">KM</span></span><button type="button" class="line" aria-label="Collapse this thread"></button></div>
+        <div>
+          <div class="ph" style="font-size: 13px;"><b><span class="sc-interp">Kofi Mensah</span></b><span class="pmk"><span class="sc-interp">16 Nov, 2:02 pm</span></span></div>
+          <div>
+            <p class="txt"><span class="sc-interp">Counterpoint: the Venn is why I remembered this site at all. Keep it, just add the sentence.</span></p>
+            <div class="acts"><button type="button" class="star" aria-pressed="false"><span class="sc-interp">☆ 7</span></button><button type="button" class="linkb">Reply</button></div>
+            
+          </div>
+          
+        </div>
+      </div>
+    
+    
+    <div class="composer"><label class="sr-only" for="cmt-in" style="position: absolute; left: -9999px;">Add a comment</label><input id="cmt-in" placeholder="Add a comment. Anyone on the board can reply." value=""><button type="button" class="btn pri">Comment</button></div>
+  </div></div></section><section class="sec" id="pals" style="padding-top: 40px;"><div class="wrap demo-grid rev">
+  <div class="panel rv in" data-rv="pals" style="--rr: -.5deg;">
+    <div class="pal-flow">
+      <label class="check"><input type="checkbox" checked=""><span><b>Let’s be pals:</b> ask Diego to review yours back. Diego returns 60% of swaps.</span></label>
+      <button type="button" class="btn pri send">Send my review of Diego</button>
+      
+      
+      
+      
+      
+      <div class="palrow"><span class="ring"><span style="background: rgb(255, 186, 245);">PR</span><span style="background: rgb(77, 255, 252);">NH</span><span style="background: rgb(232, 229, 255);">SL</span></span><span style="font-size: 14px;"><b><span class="sc-interp">3</span> pals</b> · <span class="muted">earned, never added</span></span></div>
+      <button type="button" class="linkb" style="align-self: flex-start;">Reset demo</button>
+    </div>
+  </div>
+  <div>
+    <span class="try rv in"><i></i>Try it</span>
+    <h2 class="h2 rv d1 in">You can’t add pals. <br>You earn them.</h2>
+    <p class="lede rv d2 in">Review someone, they review you back, and you’re pals. No friend requests, no follower counts, no DMs: just people who’ve actually looked at each other’s work.</p>
+    <ul class="ticks rv d3 in">
+      <li><span class="c" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1d00ff" stroke-width="3"><path d="M5 12l5 5 9-10"></path></svg></span><span><b>Second looks.</b> Update your portfolio and ask the pals who saw the old one: better, the same, or worse?</span></li>
+      <li><span class="c" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1d00ff" stroke-width="3"><path d="M5 12l5 5 9-10"></path></svg></span><span><b>Be pals on LinkedIn.</b> After a swap, the connection finally has a reason.</span></li>
+    </ul>
+  </div></div></section><section class="sec clubs" id="clubs"><div class="wrap club-grid">
+  <div>
+    <span class="kicker rv in" data-rv="clubs">Pen pal clubs</span>
+    <h2 class="h2 rv d1 in" style="color: rgb(255, 255, 255);">Run a portfolio <br>night on it.</h2>
+    <p class="lede rv d2 in">Live reviews can only cover a handful of portfolios. Give your community its own board, so everyone who submits gets reviewed, not just the lucky four.</p>
+    <ul class="feat rv d3 in">
+      <li><b>Your colors, your logo</b><span>A board that looks like your community, with a readability check built in.</span></li>
+      <li><b>Mods without portfolios</b><span>Hosts and co-mods join with a mod link and get a postmaster badge.</span></li>
+      <li><b>Follow the mod</b><span>Everyone’s view glides along with yours during the live session.</span></li>
+      <li><b>Timer and schedule</b><span>A shared timer, and a schedule that moves on its own with the clock, in your time zone.</span></li>
+    </ul>
+    <div class="rv d4 in" style="margin-top: 30px; display: flex; gap: 12px; flex-wrap: wrap;"><a class="btn neon lg" href="#host">Start a pen pal club</a><a class="btn lg" href="#club-demo" style="background: transparent; color: rgb(255, 255, 255); border-color: rgb(255, 255, 255); box-shadow: rgb(255, 253, 97) 3px 3px 0px;">See the club demo</a></div>
+  </div>
+  <div class="club-board rv d2 in" aria-label="A pen pal club board with frames, a timer, a schedule and live cursors">
+    <div class="frame" style="left: 24px; top: 46px; width: 380px; height: 200px;"><b>On screen tonight</b></div>
+    <div class="frame" style="left: 24px; top: 290px; width: 380px; height: 200px;"><b>Up next</b></div>
+    <div class="win mwin" style="left: 44px; top: 76px; transform: rotate(-2deg);"><div class="bar"><i></i><i></i><i></i></div><div class="face" style="background: rgb(233, 241, 236);"></div></div>
+    <div class="win mwin" style="left: 222px; top: 92px; transform: rotate(2deg); box-shadow: rgb(255, 90, 79) 0px 0px 0px 5px, rgb(29, 0, 255) 5px 6px 0px 5px;"><div class="bar"><i></i><i></i><i></i></div><div class="face" style="background: rgb(26, 11, 51);"></div></div>
+    <div class="win mwin" style="left: 44px; top: 322px; transform: rotate(1.5deg);"><div class="bar"><i></i><i></i><i></i></div><div class="face" style="background: rgb(255, 217, 198);"></div></div>
+    <div class="win mwin" style="left: 222px; top: 330px; transform: rotate(-2deg);"><div class="bar"><i></i><i></i><i></i></div><div class="face" style="background: rgb(255, 230, 0);"></div></div>
+    <div class="timer"><small>Timer</small><b><span class="sc-interp">09:48</span></b></div>
+    <div class="sched"><b class="t">Schedule</b>
+      <ul class="tl">
+        <li class="past"><span class="tm">6:00 pm</span><span class="d" style="--f: 100%;"><i></i></span><span>Doors open</span></li>
+        <li class="past"><span class="tm">6:10 pm</span><span class="d" style="--f: 100%;"><i></i></span><span>How tonight works</span></li>
+        <li class="now"><span class="tm">6:15 pm</span><span class="d" style="--f: 40%;"><i></i></span><span><b>Live reviews</b></span></li>
+        <li><span class="tm">7:15 pm</span><span class="d"><i></i></span><span>Swap on the board</span></li>
+        <li><span class="tm">7:45 pm</span><span class="d"><i></i></span><span>Wrap up</span></li>
+      </ul>
+    </div>
+    <div class="curs mod" style="left: 300px; top: 170px; transform: translate(15.4px, 11.5px);"><img src="assets/pen1.webp" alt="" style="width: 60px; position: absolute; left: -59px; top: -14px; transform-origin: 59px 14px; transform: rotate(123deg);"><span class="tag">Ava · mod</span></div>
+    <div class="curs" style="left: 150px; top: 250px; transform: translate(-17.9px, -2.3px);"><img src="assets/pin1.webp" alt="" style="height: 34px; position: absolute; left: -11px; top: -32px;"><span class="tag">Mika</span></div>
+    <div class="curs" style="left: 330px; top: 430px; transform: translate(-17.7px, -10.8px);"><img src="assets/pin4.webp" alt="" style="height: 34px; position: absolute; left: -11px; top: -32px;"><span class="tag">Theo</span></div>
+    <div class="follow">Following Ava (mod)</div>
+  </div></div></section><section class="sec" id="quality"><div class="wrap">
+  <span class="kicker rv in" data-rv="quality">Moderated for quality</span>
+  <h2 class="h2 rv d1 in">Built so reviews <br>actually help.</h2>
+  <p class="lede rv d2 in">A few rules do most of the work, and a human reads every report. Try them.</p>
+  <div class="mods">
+    <div class="mcard rv d1 in" style="--rr: -.6deg;">
+      <h3>Minimum lengths</h3><p class="d">Every answer needs enough words to be useful. Compliments go in their own Props box and don’t count.</p>
+      <div class="field" style="margin-top: 0px;"><label for="mod-len">Where did you stop or get lost? <span class=""><span class="sc-interp">12</span> / 80</span></label><textarea id="mod-len">Looks clean!</textarea></div>
+      <div class="meterbar" aria-hidden="true"><i style="width: 15%; background: rgb(255, 186, 245);"></i></div>
+      <p class="hint"><span class="sc-interp">Sounds like a compliment. Put it in Props, then say where you got lost.</span></p>
+    </div>
+    <div class="mcard rv d2 in" style="--rr: .6deg;">
+      <h3>No copy-paste</h3><p class="d">Each review has to be about that portfolio. Paste the same one twice and it bounces.</p>
+      <div class="tabbox" style="background: rgb(255, 255, 255); min-height: 0px;"><dl style="margin: 0px;"><dt>Your review of Priya</dt><dd>The second case study lost me. Three paragraphs of context before a single screen.</dd></dl></div>
+      <button type="button" class="btn" style="margin-top: 12px;">Send the same review to Amara</button>
+      
+    </div>
+    <div class="mcard rv d3 in" style="--rr: -.4deg;">
+      <h3>A human reads reports</h3><p class="d">Every review, comment and profile has a Report button. Harsh is fine when someone asked for a roast. Personal never is.</p>
+      <button type="button" class="btn">Report this comment</button>
+      
+      
+    </div>
+    <div class="mcard rv d4 in" style="--rr: .4deg;">
+      <h3>Lazy reviews sink you</h3><p class="d">Reviews that get reported, or never get stamped, push your own portfolio further down the board.</p>
+      <button type="button" class="switch" aria-pressed="false" style="background: none; border: 0px; padding: 0px; font: inherit; color: inherit;"><span class="t"></span><span>Write lazy reviews</span></button>
+      <div class="sink" aria-label="Your card on the board"><div class="c" style="top: 14px;"><div class="win"><div class="bar"><i></i><i></i><i></i><span>you.design</span></div><div class="face" style="background: rgb(233, 241, 236);"></div></div></div></div>
+      <p class="hint"><span class="sc-interp">Your card sits where people can find it.</span></p>
+    </div>
+  </div></div></section><section class="sec" id="postcards" style="text-align: center;"><div class="wrap">
+  <span class="kicker rv in" data-rv="cards">Postcards</span>
+  <h2 class="h2 rv d1 in">Send your before <br>&amp; after.</h2>
+  <p class="lede rv d2 in" style="margin: 0px auto;">Turn your hero shot into a postcard for LinkedIn, Instagram or a story, framed in a foliopals window, stamp included.</p>
+  <div class="cards-fan in">
+    <div class="pcard c1"><div class="win"><div class="bar"><i></i><i></i><i></i><span>before</span></div><img class="shot" src="assets/hero-before.webp" alt="The portfolio before feedback"></div><span class="stamp"><div><img src="assets/laptop.webp" alt=""></div></span><div class="lab">Before<span>posted for review</span></div></div>
+    <div class="pcard c2"><div class="win"><div class="bar"><i></i><i></i><i></i><span>after</span></div><img class="shot" src="assets/hero-after.webp" alt="The portfolio after feedback, with a clear headline"></div><span class="stamp"><div><img src="assets/laptop.webp" alt=""></div></span><div class="lab">After<span>after 5 reviews</span></div></div>
+  </div></div></section><section class="sec" id="pricing"><div class="wrap free">
+  <div>
+    <span class="kicker rv in" data-rv="free">Pricing</span>
+    <p class="big-free rv d1 in">Free.</p>
+    <p class="lede rv d2 in" style="margin-top: 22px;">foliopals will always be free for people who review. No trials, no paywalls, no premium tier for better feedback.</p>
+  </div>
+  <div>
+    <div class="meter rv d1 in in">
+      <h4>Where the money goes</h4>
+      <p style="margin: 0px; font-size: 15px; color: rgb(74, 70, 160); line-height: 1.45;">Running costs are public. Donations only pay for the servers, and anything extra rolls over to next month.</p>
+      <div class="row"><span>Donations this month</span><span>Server costs</span></div>
+      <div class="bar"><i style="width: 80%;"></i></div>
+      <div style="margin-top: 18px;"><a class="btn" href="#kofi">Chip in on Ko-fi</a></div>
+    </div>
+    <div class="og-card rv d2 in"><b>★ The first 70 become OG members</b><p>You get a first-edition stamp forever and early access to new boards. All I ask in return is your honest feedback on foliopals.</p></div>
+  </div></div></section><section class="sec" id="boards" style="padding-top: 40px;"><div class="wrap">
+  <span class="kicker rv in" data-rv="boards">Boards</span>
+  <h2 class="h2 rv d1 in">A board for <br>any group.</h2>
+  <p class="lede rv d2 in">The main board is open to everyone. Anyone can also start a board of their own, for a group, for as long as they need it.</p>
+  <ul class="bgrid rv d3 in">
+    <li style="background: rgb(255, 253, 97);"><b>Events &amp; portfolio nights</b>A board for one evening. A few portfolios get reviewed live on screen, everyone else swaps on the board.</li>
+    <li style="background: rgb(77, 255, 252);"><b>Schools &amp; bootcamps</b>A board for a class or cohort. Students review each other before crits, juries or grad shows.</li>
+    <li style="background: rgb(255, 186, 245);"><b>Communities</b>Discord servers, Slack groups, meetups. Your colours, your logo, your members.</li>
+    <li style="background: rgb(255, 255, 255);"><b>Temporary spaces</b>Hackathons, workshops, a month-long challenge. Set an end date and it closes itself.</li>
+    <li style="background: rgb(255, 255, 255);"><b>Mentors &amp; teams</b>Intern cohorts, mentoring programmes, design teams swapping side projects.</li>
+    <li style="background: rgb(232, 229, 255);"><b>Open or invite-only</b>Share a link, or lock it with an invite code. No end date? It stays open for 30 days.</li>
+  </ul>
+  <div class="rv d4 in" style="margin-top: 26px;"><a class="btn pri lg" href="app.html">Start a board</a></div></div></section><section class="final" id="signup"><div class="wrap">
+  <svg class="mb" viewBox="0 0 86 110" aria-hidden="true"><path d="M8 52a22 22 0 0 1 44 0v40H8z" fill="#fff" stroke="#1d00ff" stroke-width="3" stroke-linejoin="round"></path><path d="M30 30h26a22 22 0 0 1 22 22v40H52" fill="#FFBAF5" stroke="#1d00ff" stroke-width="3" stroke-linejoin="round"></path><path d="M40 92v16" stroke="#1d00ff" stroke-width="3"></path><path d="M14 60h32" stroke="#1d00ff" stroke-width="2.5" stroke-linecap="round"></path><path d="M62 44V18" stroke="#1d00ff" stroke-width="3"></path><rect x="62" y="18" width="16" height="12" fill="#ff5a4f"></rect></svg>
+  <h2 class="rv in" data-rv="final">Your mailbox <br>is waiting.</h2>
+  <div class="rv d1 in" style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;"><a class="btn pri lg" href="app.html">Get started for free</a><a class="flat" href="app.html">Log in</a></div>
+  <p class="rv d2 in" style="margin-top: 22px; font-size: 14px; color: rgb(74, 70, 160);">Sign up with Google, LinkedIn or an email link. Takes about 3 minutes.</p></div></section><footer class="foot"><div class="wrap foot-in">
+  <a class="logo" href="#top" aria-label="foliopals home"><span class="logo-c"><img src="assets/laptop.webp" alt=""></span><span><b>foliopals</b><small>Made by Shelby Kho, for designers finding their first job.</small></span></a>
+  <nav aria-label="Footer"><a href="#how">How it works</a><a href="#community">Community</a><a href="#pricing">Pricing</a><a href="#feedback">Thoughts on this site?</a><a href="app.html">Log in</a></nav></div></footer></div></div></div>
+
+
+
+</body></html>
