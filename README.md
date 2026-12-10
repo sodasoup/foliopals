@@ -4,9 +4,9 @@
 
 ### ▶ Try it live: **[foliopals.pages.dev](https://foliopals.pages.dev)** · jump straight into the app: **[foliopals.pages.dev/app](https://foliopals.pages.dev/app.html)**
 
-![foliopals in 20 seconds: pick a portfolio, review it, yours opens, a review comes back, stamp it](assets/demo.gif)
+![foliopals in 20 seconds: pick a portfolio, review it, yours opens, a review comes back, stamp it](./demo.gif)
 
-*In 20 seconds: click "Start here", look around their site, write a review, and your own portfolio unlocks. A review lands in your mailbox, and you stamp it.* ([MP4 version](assets/demo.mp4))
+*In 20 seconds: click "Start here", look around their site, write a review, and your own portfolio unlocks. A review lands in your mailbox, and you stamp it.* ([MP4 version](./demo.mp4))
 
 foliopals is a whiteboard of portfolios for early-career designers. Give one honest and intentional review, and your own portfolio unlocks one review back. People who swap reviews become pals.
 
@@ -60,7 +60,8 @@ Wired to a real backend (Supabase):
 ```
 index.html   landing page
 app.html     interactive app (board, reviews, mailbox, profiles, clubs)
-assets/      illustrations (pins, paperclips, desk objects, hero shots)
+*.webp       illustrations (pins, paperclips, desk objects, hero shots)
+demo.gif     20-second demo
 ```
 
 ## Supabase setup

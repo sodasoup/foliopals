@@ -35,7 +35,7 @@ body.theme-dark{
   --blue-rgb:233,233,234; --neon-rgb:120,120,124; --base-rgb:14,14,15; --ink-rgb:0,0,0;
   color-scheme:dark;
 }
-body.theme-dark img[src^="assets/"]{filter:grayscale(1) invert(1) contrast(1.15)}
+body.theme-dark img[src^="./"]{filter:grayscale(1) invert(1) contrast(1.15)}
 body.theme-dark .select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23E9E9EA' stroke-width='1.6'/%3E%3C/svg%3E")}
 /* Light: the reverse of dark, black and white on white, drawings turn grey */
 body.theme-light{
@@ -43,7 +43,7 @@ body.theme-light{
   --dash:#D4D4D6; --dash2:#C4C4C6; --given-sub:#C9C9CB;
   --blue-rgb:21,21,22; --neon-rgb:150,150,154; --base-rgb:241,241,240; --ink-rgb:14,14,15;
 }
-body.theme-light img[src^="assets/"]{filter:grayscale(1) contrast(1.12)}
+body.theme-light img[src^="./"]{filter:grayscale(1) contrast(1.12)}
 body.theme-light .select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23151516' stroke-width='1.6'/%3E%3C/svg%3E")}
 /* Trundle set (saved theme) */
 body.theme-trundle{
@@ -542,7 +542,7 @@ textarea:focus,.txt:focus,.edit-field:focus{outline:0;box-shadow:0 0 0 3px var(-
 body.hosted .host-badge{display:flex}
 .host-badge b{font-family:var(--display);font-weight:400;font-size:17px}
 .board-item .hlogo.sm{margin:0}
-body.hosted img[src^="assets/"]{filter:none}
+body.hosted img[src^="./"]{filter:none}
 @media (max-width:860px){.host-modal{grid-template-columns:1fr}.host-form{border-right:0;border-bottom:2px dashed var(--dash)}}
 /* ===== share / export studio ===== */
 .ex-modal{grid-template-columns:330px 1fr;width:min(1120px,100%);background:var(--white);height:min(860px,calc(100vh - 32px))}
@@ -1012,7 +1012,7 @@ body.following .viewport{box-shadow:inset 0 0 0 4px var(--neon)}
 </svg>
 
 <aside class="sidebar" id="sidebar" aria-label="Sidebar">
-  <div class="sb-top"><div class="logo"><span class="logo-circle"><img src="assets/laptop.webp" alt=""></span><span>foliopals</span></div><span class="logo-circle rail-logo"><img src="assets/laptop.webp" alt="foliopals"></span>
+  <div class="sb-top"><div class="logo"><span class="logo-circle"><img src="./laptop.webp" alt=""></span><span>foliopals</span></div><span class="logo-circle rail-logo"><img src="./laptop.webp" alt="foliopals"></span>
     <button class="sb-toggle" data-act="sb-toggle" aria-label="Minimize sidebar"><svg class="ico"><use href="#i-chev"/></svg></button></div>
   <div class="sb-scroll">
     <section class="sb-sec">
@@ -1431,7 +1431,7 @@ function clusterHTML(p){
     ${p.super>=1?`<span class="stp" style="top:100px;right:-36px;--r:-4deg;--fill:var(--pink)"><b>⚡ SUPER helpful ×${p.super}</b></span>`:''}
     ${meP.pals&&meP.pals.has(p.id)?'<span class="sticker pal-st">✉ your pal</span>':''}
     ${p.insightful?`<span class="round-st">insightful<b>${p.insightful}</b></span>`:''}
-    <div class="ask"><img class="pinimg" src="assets/pin${(people.indexOf(p)%4)+1}.webp" alt="" style="--cr:${(people.indexOf(p)%5-2)*5}deg"><small>${me?'You asked':esc(p.name.split(' ')[0])+' asks'}</small>${esc(p.ask)}</div>
+    <div class="ask"><img class="pinimg" src="./pin${(people.indexOf(p)%4)+1}.webp" alt="" style="--cr:${(people.indexOf(p)%5-2)*5}deg"><small>${me?'You asked':esc(p.name.split(' ')[0])+' asks'}</small>${esc(p.ask)}</div>
     <button class="person" data-act="profile" data-id="${p.id}" aria-label="Open ${esc(p.name)}’s profile">
       ${avHTML(p,'')}
       <span class="pinfo"><span class="pname">${esc(p.name)}${me?' (you)':''}${p.dayOne?'<span class="d1">★ OG</span>':''}</span><span class="prole">${esc(p.role)} · ${esc(p.loc)}</span>
@@ -1440,7 +1440,7 @@ function clusterHTML(p){
     <div class="goal"><small>Feedback wanted</small>${esc(p.goal)}${p.reviewOn!=='desktop'?`<br><span class="revon">${REVON_L[p.reviewOn].short}</span>`:''}<span class="when">${whenHTML(p)}</span></div>
   </div>`;
 }
-function decoHTML(d){if(d.img)return `<div class="deco obj" data-deco="${d.id}" style="left:${d.x}px;top:${d.y}px;--r:${d.r}deg"><img src="assets/${d.img}.webp" alt="" draggable="false" style="width:${d.w}px"></div>`;return `<div class="deco ${d.cls}" data-deco="${d.id}" style="left:${d.x}px;top:${d.y}px;--r:${d.r}deg">${esc(d.text)}</div>`}
+function decoHTML(d){if(d.img)return `<div class="deco obj" data-deco="${d.id}" style="left:${d.x}px;top:${d.y}px;--r:${d.r}deg"><img src="./${d.img}.webp" alt="" draggable="false" style="width:${d.w}px"></div>`;return `<div class="deco ${d.cls}" data-deco="${d.id}" style="left:${d.x}px;top:${d.y}px;--r:${d.r}deg">${esc(d.text)}</div>`}
 function renderBoard(){
   const world=$('#world');world.style.width=W+'px';world.style.height=H+'px';
   const ex=`<div class="explainer"><h2>How this board works</h2><ol>
@@ -1724,7 +1724,7 @@ function renderChat(){
     </article>
     <form class="top-composer" id="topForm"><label class="sr" for="topText">Add a comment</label><textarea id="topText" placeholder="Add a comment. Anyone on the board can reply."></textarea><button class="btn primary sm" type="submit">Comment</button></form>
     <div class="sort">Sorted by most starred · click a thread line to collapse it</div>
-    ${list.length?[...list].sort((a,b)=>(b.stars+(b.starred?1:0))-(a.stars+(a.starred?1:0))).map(c=>cmtHTML(c,rv,rv.at)).join(''):`<div class="empty" style="padding:16px;margin-top:10px"><img src="assets/paperstack.webp" alt="" style="width:120px;display:block;margin:0 auto 6px"><b>No comments yet</b>Ask what they meant, push back, or star it to agree.</div>`}
+    ${list.length?[...list].sort((a,b)=>(b.stars+(b.starred?1:0))-(a.stars+(a.starred?1:0))).map(c=>cmtHTML(c,rv,rv.at)).join(''):`<div class="empty" style="padding:16px;margin-top:10px"><img src="./paperstack.webp" alt="" style="width:120px;display:block;margin:0 auto 6px"><b>No comments yet</b>Ask what they meant, push back, or star it to agree.</div>`}
     ${state.chat.typing?`<p class="typing"><i></i><i></i><i></i>someone is typing</p>`:''}`;
   const r=$('#replyText');if(r)r.focus();
 }
@@ -1764,7 +1764,7 @@ function onbShot(){return siteHTML(state.onb.d.site)}
 function renderOnboard(){
   const st=state.onb.step,key=OSTEPS[st],d=state.onb.d;let body='',foot='';
   if(key==='welcome'){
-    body=`<img src="assets/pen4.webp" alt="" style="position:absolute;right:30px;top:18px;width:66px;transform:rotate(-8deg);pointer-events:none"><h2>Review someone’s portfolio and get yours reviewed!</h2>
+    body=`<img src="./pen4.webp" alt="" style="position:absolute;right:30px;top:18px;width:66px;transform:rotate(-8deg);pointer-events:none"><h2>Review someone’s portfolio and get yours reviewed!</h2>
       <p>Foliopals is a whiteboard of portfolios. I’ve been applying to jobs, not knowing what’s wrong, nitpicking and going crazy. So… why don’t we help each other out?</p>
       <div class="onb-note"><b>Heads up: we’re brand new.</b>I’ll open this up once 15 people have posted (7 so far). The first 70 become ★ OG members. All I ask is your honest feedback on foliopals.</div>
       <div class="choices" style="grid-template-columns:1fr 1fr">
@@ -1818,7 +1818,7 @@ function renderOnboard(){
     :`<button class="btn sm" data-act="onb-back">Back</button><span class="spacer"></span>${key==='questions'?`<button class="btn sm" data-act="onb-next">Skip</button>`:''}${key==='signup'?'':`<button class="btn primary" data-act="${last?'onb-finish':'onb-next'}">${last?'Post my portfolio':'Next'}</button>`}`;
   openModal(`<div class="modal onb" role="dialog" aria-modal="true" aria-labelledby="onbTitle">
     <button class="close" data-act="onb-demo" aria-label="Close and try the demo">×</button>
-    <div class="onb-top"><span class="logo-circle"><img src="assets/laptop.webp" alt=""></span><b id="onbTitle" style="font-family:var(--display);font-weight:400;font-size:22px;padding-top:3px">foliopals</b><span class="steps">${OSTEPS.map((_,i)=>`<i class="${i<=st?'on':''}"></i>`).join('')}</span></div>
+    <div class="onb-top"><span class="logo-circle"><img src="./laptop.webp" alt=""></span><b id="onbTitle" style="font-family:var(--display);font-weight:400;font-size:22px;padding-top:3px">foliopals</b><span class="steps">${OSTEPS.map((_,i)=>`<i class="${i<=st?'on':''}"></i>`).join('')}</span></div>
     <div class="onb-body">${body}</div><div class="onb-foot">${foot}</div></div>`);
   requestAnimationFrame(()=>fitShots($('#modalSlot')));
   const wl=$('#wlForm');if(wl)wl.addEventListener('submit',e=>{e.preventDefault();const v=$('#wlEmail').value.trim();if(!/.+@.+\..+/.test(v)){toast('Add an email so we can tell you.');$('#wlEmail').focus();return}fpSave('waitlist',{email:v}).then(ok=>toast(ok?'You’re on the list. One email when 15 people are here.':'Couldn’t save that just now. Try again in a minute.'));closeModal()});
@@ -2077,7 +2077,7 @@ function drawHostPrev(){
   const t=hostDraft,v=varStyle(t),cr=contrast(t.line,t.bg),cr2=contrast(t.line,t.acc);
   $('#h-prev').innerHTML=`<div class="mini-board" style="${v}">
     <div class="mb-head">${logoHTML(t,'sm')}<b>${esc(t.community)}</b><span class="bn">${esc(t.board)}</span></div>
-    <div class="mb-note" style="left:5%;top:96px"><img src="assets/pin2.webp" alt=""><small>Mika asks</small>Is my case study too long?</div>
+    <div class="mb-note" style="left:5%;top:96px"><img src="./pin2.webp" alt=""><small>Mika asks</small>Is my case study too long?</div>
     <div class="mb-card" style="left:30%;top:80px;transform:rotate(-1.5deg)"><div class="ch"><i></i><i></i><i></i></div><div class="hero" style="background:linear-gradient(135deg,var(--peri),var(--neon))"><span>Mika<br>designs</span></div><div class="who">Mika R.<span class="p">Be gentle</span></div></div>
     <div class="mb-card" style="left:56%;top:205px;transform:rotate(1.8deg)"><div class="ch"><i></i><i></i><i></i></div><div class="hero" style="background:var(--base);border-bottom:0"><span style="color:var(--blue)">Theo Park,<br>product</span></div><div class="who">Theo P.<span class="p" style="background:var(--pink)">Roast me</span></div></div>
     <span class="mb-st" style="left:62%;top:74px;--r:6deg">Give feedback</span>
@@ -2125,7 +2125,7 @@ async function openExport(mode){
   const cur=heroMedia(meP.site),prev=heroMedia(meP.prevSite);
   ex={mode:mode||'hero',size:'ig',bg:'#F5F4FF',dots:true,frame:'#1d00ff',tilt:true,tag:true,stamp:true,url:meP.url,capHero:'',capBA:'after 5 reviews',
       sample:!cur, media:{}, raf:0, rec:false};
-  ex.src={hero:cur||{src:'assets/hero-before.webp'},before:prev||{src:'assets/hero-before.webp'},after:cur||{src:'assets/hero-after.webp'}};
+  ex.src={hero:cur||{src:'./hero-before.webp'},before:prev||{src:'./hero-before.webp'},after:cur||{src:'./hero-after.webp'}};
   openModal(`<div class="modal ex-modal" role="dialog" aria-modal="true" aria-labelledby="exTitle">
     <button class="close" data-act="close-modal" aria-label="Close">×</button>
     <div class="ex-ctrl" id="exCtrl"></div>
@@ -2133,7 +2133,7 @@ async function openExport(mode){
   const [h,b,a]=await Promise.all([loadMedia(ex.src.hero),loadMedia(ex.src.before),loadMedia(ex.src.after)]);
   ex.media={hero:h,before:b,after:a};
   try{await document.fonts.load('40px Benne');await document.fonts.load('20px "Familjen Grotesk"')}catch(_){}
-  ex.logo=await loadMedia({src:'assets/laptop.webp'});
+  ex.logo=await loadMedia({src:'./laptop.webp'});
   renderExCtrl();exLoop();
 }
 function exSize(){return EX_SIZES.find(z=>z.k===ex.size)}
@@ -2396,7 +2396,7 @@ function cursorsTick(){
       const show=c.role==='mod'||m.showCursors;let el=document.getElementById('cur-'+c.id);
       if(!show){if(el)el.remove();return}
       if(!el){el=document.createElement('div');el.id='cur-'+c.id;el.className='cur'+(c.role==='mod'?' mod':'');el.style.setProperty('--tr',c.tr);
-        el.innerHTML=(c.role==='mod'?'<img class="pn" src="assets/pen1.webp" alt="">':`<img class="pi" src="assets/pin${c.pin}.webp" alt="">`)+`<span class="ctag">${c.name}${c.role==='mod'?' · 📮 mod':''}</span><span class="zz">z z</span>`;layer.appendChild(el)}
+        el.innerHTML=(c.role==='mod'?'<img class="pn" src="./pen1.webp" alt="">':`<img class="pi" src="./pin${c.pin}.webp" alt="">`)+`<span class="ctag">${c.name}${c.role==='mod'?' · 📮 mod':''}</span><span class="zz">z z</span>`;layer.appendChild(el)}
       const leading=c.id==='ava'&&m.role!=='mod'&&m.askFollow;
       if(leading){if(now>c.next){c.stop=((c.stop==null?-1:c.stop)+1)%Math.min(12,people.length);const pp=posOf(people[c.stop]);c.tx=pp.x+300;c.ty=pp.y+120;c.next=now+6500}}
       else if(now>c.next){if(Math.random()<.3){c.next=now+12000+Math.random()*6000;c.resting=true}else{c.resting=false;c.tx=cx+(Math.random()-.5)*2*span;c.ty=cy+(Math.random()-.5)*1.4*span;c.next=now+1600+Math.random()*2600}}
