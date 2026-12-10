@@ -2703,7 +2703,7 @@ document.addEventListener('click',e=>{
     case 'onboard':openOnboard(0);break;
     case 'onb-next':saveOnbFields();openOnboard(state.onb.step+1);break;
     case 'onb-back':saveOnbFields();openOnboard(state.onb.step-1);break;
-    case 'onb-demo':closeModal();toast('Demo board: 49 made-up people, nothing is saved. Join anytime from the top bar.');break;
+    case 'onb-demo':closeModal();toast('Demo board: 49 made-up people, nothing is saved. Start with the card marked “Start here”.');break;
     case 'onb-finish':finishOnboard();break;
     case 'o-tone':state.onb.d.wants=val;document.querySelectorAll('[data-act=o-tone]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.val===val));break;
     case 'o-rmq':saveOnbFields();state.onb.d.questions.splice(+val,1);renderOnboard();break;
@@ -2770,7 +2770,7 @@ $('#search').addEventListener('keydown',e=>{if(e.key==='Enter'){const m=people.f
 new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(n.nodeType!==1)continue;(n.tagName==='VIDEO'?[n]:n.querySelectorAll('video')).forEach(v=>{v.muted=true;v.loop=true;v.playsInline=true;v.removeAttribute('controls');const p=v.play();if(p&&p.catch)p.catch(()=>{})})}}).observe(document.body,{childList:true,subtree:true});
 initPals();
 renderBoard();
-setTimeout(()=>toast('Welcome! This is a demo board of 49 made-up designers. Start with the card marked “Start here”.'),700);
+setTimeout(()=>{const h=location.hash;if(h==='#join'){openOnboard(0)}else if(h==='#login'){openOnboard(2)}else toast('Welcome! This is a demo board of 49 made-up designers. Start with the card marked “Start here”.')},500);
 (function startView(){view.s=Math.min(.72,Math.max(.5,(vp.clientHeight-80)/1250));view.tx=24;view.ty=40;applyView()})();
 </script>
 
